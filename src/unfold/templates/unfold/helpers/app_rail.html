@@ -1,0 +1,55 @@
+{% load i18n unfold %}
+
+<div id="nav-sidebar-rail-apps" class="h-0 grow overflow-auto scrollbar-default-hover">
+    {% for group in sidebar_navigation %}
+        {% if group.items %}
+            {% has_nav_item_active group.items as has_active %}
+
+            <div class="hidden mb-1.5 has-[ol]:has-[li]:block" {% if group.collapsible %}x-data="{navigationOpen: {% if has_active %}true{% else %}false{% endif %}}"{% endif %}>
+                {% if group.separator %}
+                    <hr class="border-t border-base-200 mx-6 my-2 dark:border-base-800" />
+                {% endif %}
+
+                {% if group.title %}
+                    <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark {% if group.collapsible %}cursor-pointer hover:text-primary-600 dark:hover:text-primary-500{% endif %}" {% if group.collapsible %}x-on:click="navigationOpen = !navigationOpen"{% endif %}>
+                        {{ group.title }}
+
+                        {% include "unfold/helpers/app_list_badge.html" with item=group %}
+
+                        {% if group.collapsible %}
+                            <span class="material-symbols-outlined ml-auto transition-transform group-hover:text-primary-600 dark:group-hover:text-primary-500 rtl:ml-0 rtl:mr-auto rtl:-scale-x-100" x-bind:class="{'rotate-90 rtl:-rotate-90': navigationOpen}">
+                                chevron_right
+                            </span>
+                        {% endif %}
+                    </h2>
+                {% endif %}
+
+                <ol class="flex flex-col px-3 gap-0.5" {% if group.collapsible %}x-show="navigationOpen"{% endif %}>
+                    {% for item in group.items %}
+                        {% if item.has_permission %}
+                            <li x-data="{titleOpen: false}" {% if item.items|is_list %}x-data="{'subnavigationOpen': {% if item.items|has_active_item %}true{% else %}false{% endif %} }"{% endif %}>
+                                <a x-ref="railItem{{ forloop.counter0 }}" x-on:mouseenter="titleOpen = true" x-on:mouseleave="titleOpen = false" {% if item.items|is_list and item.items|length > 0 %}x-on:click="subnavigationOpen = !subnavigationOpen"{% else %}href="{% if item.link_callback %}{{ item.link_callback }}{% else %}{{ item.link }}{% endif %}"{% endif %} class="cursor-pointer flex h-[38px] items-center justify-center rounded-default w-[38px] hover:text-primary-600 dark:hover:text-primary-500 {% if item.active %}bg-base-100 font-semibold text-primary-600 dark:bg-white/[.06] dark:text-primary-500 active{% endif %}" {% if item.link_attrs %}{% include "unfold/helpers/attrs.html" with attrs=item.link_attrs %}{% endif %}>
+                                    {% if item.icon_template %}
+                                        {% include item.icon_template with item=item %}
+                                    {% elif item.icon %}
+                                        <span class="material-symbols-outlined md-18 w-[18px]">
+                                            {{ item.icon }}
+                                        </span>
+                                    {% endif %}
+
+                                    <template x-teleport="body">
+                                        <span x-cloak x-show="titleOpen" x-transition x-anchor.right.offset.8="$refs.railItem{{ forloop.counter0 }}" class="bg-base-900 py-1 px-2 rounded-default text-xs text-white whitespace-nowrap z-[1000]">
+                                            {{ item.title|safe }}
+                                        </span>
+                                    </template>
+
+                                    {% include "unfold/helpers/app_list_badge.html" with item=item %}
+                                </a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ol>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>

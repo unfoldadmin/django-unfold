@@ -6,7 +6,11 @@
     {% include "unfold/helpers/search.html" %}
 
     {% if sidebar_navigation|length > 0 %}
-        {% include "unfold/helpers/app_list.html" with app_list=available_apps %}
+        {% if sidebar_rail %}
+            {% include "unfold/helpers/app_rail.html" with app_list=available_apps %}
+        {% else %}
+            {% include "unfold/helpers/app_list.html" with app_list=available_apps %}
+        {% endif %}
     {% else %}
         {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
     {% endif %}

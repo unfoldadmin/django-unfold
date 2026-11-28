@@ -18,7 +18,7 @@
     </{% if site_dropdown %}span{% else %}a{% endif %}>
 {% endif %}
 
-<div class="flex flex-col grow justify-center min-w-0">
+<div class="flex flex-col grow justify-center min-w-0 group-[.rail]:hidden">
     <div class="text-important tracking-tight *:truncate {% if site_subheader %}xl:text-sm{% else %}xl:text-base{% endif %}">
         {{ branding }}
     </div>

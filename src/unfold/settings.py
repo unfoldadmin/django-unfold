@@ -104,6 +104,7 @@ CONFIG_DEFAULTS = {
     "SIDEBAR": {
         "show_search": False,
         "show_all_applications": False,
+        "rail": False,
         "navigation": [],
     },
     "TABS": [],

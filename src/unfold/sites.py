@@ -90,6 +90,7 @@ class UnfoldAdminSite(AdminSite):
             "command_show_history": self._get_config("COMMAND", request).get(
                 "show_history"
             ),
+            "sidebar_rail": self._get_value(sidebar_config.get("rail"), request),
             "sidebar_show_all_applications": self._get_value(
                 sidebar_config.get("show_all_applications"), request
             ),

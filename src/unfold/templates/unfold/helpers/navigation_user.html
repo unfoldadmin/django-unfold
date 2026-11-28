@@ -1,5 +1,5 @@
-<div class="border-t border-base-200 px-6 py-3 relative dark:border-base-800" x-data="{ openUserLinks: false }">
-    <nav class="absolute bg-white border border-base-200 flex flex-col leading-none py-1 rounded-default shadow-lg bottom-[73px] left-3 right-3 z-50 dark:bg-base-800 dark:border-base-700" x-cloak x-show="openUserLinks" x-transition x-on:click.outside="openUserLinks = false">
+<div class="border-t border-base-200 px-6 py-3 relative dark:border-base-800 group-[.rail]:px-0" x-data="{ openUserLinks: false }">
+    <nav class="absolute bg-white border border-base-200 flex flex-col leading-none py-1 rounded-default shadow-lg bottom-[73px] left-3 right-3 z-50 dark:bg-base-800 dark:border-base-700 group-[.rail]:w-[260px]" x-cloak x-show="openUserLinks" x-transition x-on:click.outside="openUserLinks = false">
         {% include "unfold/helpers/theme_switch.html" %}
 
         {% include "unfold/helpers/language_switch.html" %}
@@ -11,12 +11,13 @@
         {% include "unfold/helpers/account_links.html" %}
     </nav>
 
-    <div class="cursor-pointer flex flex-row gap-3 items-center min-h-[64px] -mx-6 -my-3 px-6 py-3 hover:bg-base-100 dark:hover:bg-base-800"
+    <div class="cursor-pointer flex flex-row gap-3 items-center justify-center min-h-[64px] -mx-6 -my-3 px-6 py-3 hover:bg-base-100 dark:hover:bg-base-800 group-[.rail]:px-0 group-[.rail]:mx-0"
          x-on:click="if (!$event.target.closest('a')) { openUserLinks = !openUserLinks }"
          x-bind:class="{'bg-base-100 dark:bg-base-800': openUserLinks}">
+
         {% include "unfold/helpers/avatar.html" with user=request.user %}
 
-        <div class="flex flex-col select-none min-w-0">
+        <div class="flex flex-col select-none min-w-0 group-[.rail]:hidden">
             <div class="font-semibold text-important tracking-tight truncate">
                 {{ request.user.get_full_name|default:request.user.get_username }}
             </div>
@@ -28,7 +29,7 @@
             {% endif %}
         </div>
 
-        <span class="material-symbols-outlined ml-auto select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
+        <span class="material-symbols-outlined group-[.rail]:hidden ml-auto select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
             unfold_more
         </span>
     </div>
