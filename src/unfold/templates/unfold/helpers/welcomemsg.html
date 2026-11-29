@@ -3,8 +3,8 @@
 <div class="flex flex-row grow font-semibold items-center min-w-0 me-3">
     {% if is_nav_sidebar_enabled and not is_popup %}
         <span class="cursor-pointer flex flex-row items-center">
-            <span class="material-symbols-outlined rtl:-scale-x-100" x-on:click="sidebarToggle()">
-                dock_to_right
+            <span class="material-symbols-outlined rtl:-scale-x-100" x-on:click="sidebarToggle()" x-text="sidebarOpen ? 'left_panel_close' : 'left_panel_open'">
+                left_panel_close
             </span>
         </span>
 
