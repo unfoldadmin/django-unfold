@@ -14,14 +14,14 @@
         {% endif %}
 
         {% if site_dropdown %}
-            <span class="material-symbols-outlined ml-auto select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
+            <span class="material-symbols-outlined ml-auto select-none text-default rtl:ml-0 rtl:mr-auto">
                 unfold_more
             </span>
         {% endif %}
     </div>
 
-    <span class="material-symbols-outlined block cursor-pointer h-[18px] xl:hidden! hover:text-base-700 dark:hover:text-base-200" x-on:click="sidebarToggle()">
-        close
+    <span class="absolute bg-white border border-base-200 flex items-center justify-center -right-11 material-symbols-outlined block cursor-pointer rounded-full h-[32px] w-[32px] xl:hidden! dark:bg-base-900 dark:border-base-800 hover:text-base-700 dark:hover:text-base-200" x-on:click="sidebarToggle()">
+        left_panel_close
     </span>
 
     {% include "unfold/helpers/site_dropdown.html" %}
