@@ -7,9 +7,9 @@
 
             <div class="hidden mb-1.5 has-[ol]:has-[li]:block" {% if group.collapsible %}x-data="{navigationOpen: {% if has_active %}true{% else %}false{% endif %}}"{% endif %} x-data="{groupTitleOpen: false}">
                 {% if group.title and not forloop.first %}
-                    <h2 class="font-semibold flex flex-row group items-center mb-1.5 py-0.5 select-none mx-auto w-[24px]" x-on:mouseenter="groupTitleOpen = true" x-on:mouseleave="groupTitleOpen = false" >
+                    <h2 class="font-semibold flex flex-row group items-center mb-1.5 py-1 -my-0.5 select-none mx-auto w-[24px]" x-on:mouseenter="groupTitleOpen = true" x-on:mouseleave="groupTitleOpen = false" >
                         <template x-teleport="body">
-                            <span x-cloak x-show="groupTitleOpen" x-transition x-anchor.right.offset.16="$refs.groupTitle{{ forloop.counter0 }}" class="bg-base-900 py-1 px-2 rounded-default text-xs text-white whitespace-nowrap z-[1000]">
+                            <span x-cloak x-show="groupTitleOpen" x-transition x-anchor.right.offset.16="$refs.groupTitle{{ forloop.counter0 }}" class="bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
                                 {{ group.title }}
                             </span>
                         </template>
@@ -34,7 +34,7 @@
                                     {% endif %}
 
                                     <template x-teleport="body">
-                                        <span x-cloak x-show="linkTitleOpen" x-transition x-anchor.right.offset.8="$refs.railItem{{ forloop.counter0 }}" class="bg-base-900 py-1 px-2 rounded-default text-xs text-white whitespace-nowrap z-[1000]">
+                                        <span x-cloak x-show="linkTitleOpen" x-transition x-anchor.right.offset.8="$refs.railItem{{ forloop.counter0 }}" class="bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
                                             {{ item.title|safe }}
                                         </span>
                                     </template>
