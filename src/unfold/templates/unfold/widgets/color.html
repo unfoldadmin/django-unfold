@@ -1,6 +1,6 @@
 {% load i18n %}
 
-<div class="flex flex-row gap-2" x-data="{'colorWidget{{ widget.name }}': '{{ widget.value }}' }">
+<div class="flex flex-row gap-2 {% if widget.attrs.class %} {{ widget.attrs.class }}{% endif %}" x-data="{'colorWidget{{ widget.name }}': '{{ widget.value }}' }">
     <div class="flex flex-row gap-2 max-w-2xl w-full">
         <input type="text" name="{{ widget.name }}" x-model="colorWidget{{ widget.name }}" class="hidden">
 
