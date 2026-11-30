@@ -471,6 +471,7 @@ class FilterUserAdmin(UserAdmin):
         CustomColorMultipleDropdownFilter,
         # Date/time filters
         ("date_joined", RangeDateFilter),
+        ("birth_date", RangeDateFilter),
         ("last_login", RangeDateTimeFilter),
         # Choice filters
         ("status", ChoicesRadioFilter),

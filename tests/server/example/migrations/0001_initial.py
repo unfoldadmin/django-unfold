@@ -192,6 +192,10 @@ class Migration(migrations.Migration):
                     "image",
                     models.ImageField(blank=True, null=True, upload_to="images/"),
                 ),
+                (
+                    "birth_date",
+                    models.DateField(blank=True, null=True, verbose_name="Birth date"),
+                ),
                 ("data", unfold.models.fields.JSONSchemaField(blank=True, null=True)),
                 (
                     "numeric_single",

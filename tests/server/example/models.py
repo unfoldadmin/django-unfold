@@ -38,6 +38,7 @@ class User(AbstractUser):
     location = PlainLocationField(based_fields=["city"], zoom=7, blank=True, null=True)
     file = models.FileField(upload_to="files/", null=True, blank=True)
     image = models.ImageField(upload_to="images/", null=True, blank=True)
+    birth_date = models.DateField(_("Birth date"), null=True, blank=True)
     data = JSONSchemaField(
         schema={
             "type": "object",
