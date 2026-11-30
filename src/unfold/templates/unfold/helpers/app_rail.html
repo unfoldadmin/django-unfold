@@ -1,6 +1,6 @@
 {% load i18n unfold %}
 
-<div id="nav-sidebar-rail-apps" class="h-0 grow overflow-auto scrollbar-default-hover">
+<div id="nav-sidebar-rail-apps" class="h-0 grow overflow-auto scrollbar-default-hover" x-data="{subnavigationOpen: false}">
     {% for group in sidebar_navigation %}
         {% if group.items %}
             {% has_nav_item_active group.items as has_active %}
@@ -9,7 +9,7 @@
                 {% if group.title and not forloop.first %}
                     <h2 class="font-semibold flex flex-row group items-center mb-1.5 py-1 -my-0.5 select-none mx-auto w-[24px]" x-on:mouseenter="groupTitleOpen = true" x-on:mouseleave="groupTitleOpen = false" >
                         <template x-teleport="body">
-                            <span x-cloak x-show="groupTitleOpen" x-transition x-anchor.right.offset.16="$refs.groupTitle{{ forloop.counter0 }}" class="bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
+                            <span x-cloak x-show="groupTitleOpen && subnavigationOpen != 'navItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}'" x-transition x-anchor.right.offset.9="$refs.groupTitle{{ forloop.counter0 }}" class="pointer-events-none bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
                                 {{ group.title }}
                             </span>
                         </template>
@@ -20,11 +20,11 @@
                     </h2>
                 {% endif %}
 
-                <ol class="flex flex-col px-3 gap-0.5" {% if group.collapsible %}x-show="navigationOpen"{% endif %}>
+                <ol class="flex flex-col px-3" {% if group.collapsible %}x-show="navigationOpen"{% endif %}>
                     {% for item in group.items %}
                         {% if item.has_permission %}
-                            <li x-data="{linkTitleOpen: false}" {% if item.items|is_list %}x-data="{'subnavigationOpen': {% if item.items|has_active_item %}true{% else %}false{% endif %} }"{% endif %}>
-                                <a x-ref="railItem{{ forloop.counter0 }}" x-on:mouseenter="linkTitleOpen = true" x-on:mouseleave="linkTitleOpen = false" {% if item.items|is_list and item.items|length > 0 %}x-on:click="subnavigationOpen = !subnavigationOpen"{% else %}href="{% if item.link_callback %}{{ item.link_callback }}{% else %}{{ item.link }}{% endif %}"{% endif %} class="cursor-pointer flex h-[38px] items-center justify-center relative rounded-default w-[38px] hover:text-primary-600 dark:hover:text-primary-500 {% if item.active %}bg-base-100 font-semibold text-primary-600 dark:bg-white/[.06] dark:text-primary-500 active{% endif %}" {% if item.link_attrs %}{% include "unfold/helpers/attrs.html" with attrs=item.link_attrs %}{% endif %}>
+                            <li x-data="{linkTitleOpen: false}">
+                                <a x-ref="railItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}" x-on:mouseenter="linkTitleOpen = true" x-on:mouseleave="linkTitleOpen = false" {% if item.items|is_list and item.items|length > 0 %}x-on:click="subnavigationOpen = 'navItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}'"{% else %}href="{% if item.link_callback %}{{ item.link_callback }}{% else %}{{ item.link }}{% endif %}"{% endif %} class="cursor-pointer flex h-[38px] items-center justify-center user-select-none relative rounded-default w-[38px] hover:text-primary-600 dark:hover:text-primary-500 {% if item.active %}bg-base-100 font-semibold text-primary-600 dark:bg-white/[.06] dark:text-primary-500 active{% endif %}" {% if item.link_attrs %}{% include "unfold/helpers/attrs.html" with attrs=item.link_attrs %}{% endif %}>
                                     {% if item.icon_template %}
                                         {% include item.icon_template with item=item %}
                                     {% elif item.icon %}
@@ -33,12 +33,30 @@
                                         </span>
                                     {% endif %}
 
+                                    {% if item.items|is_list and item.items|length > 0 %}
+                                        <span class="absolute border-4 border-transparent border-l-base-400 h-0 w-0 dark:border-l-base-700 -right-2 top-1/2 -translate-y-1/2"></span>
+                                    {% endif %}
+
                                     <template x-teleport="body">
-                                        <span x-cloak x-show="linkTitleOpen" x-transition x-anchor.right.offset.8="$refs.railItem{{ forloop.counter0 }}" class="bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
+                                        <span x-cloak x-show="linkTitleOpen && subnavigationOpen != 'navItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}'" x-transition x-anchor.right.offset.1="$refs.railItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}" class="pointer-events-none bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
                                             {{ item.title|safe }}
                                         </span>
                                     </template>
                                 </a>
+
+                                {% if item.items|is_list %}
+                                    <ul class="absolute bg-white border border-base-200 flex flex-col py-1 rounded-default shadow-lg z-50 dark:bg-base-800 dark:border-base-700 w-[200px]" x-show="subnavigationOpen == 'navItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}'" x-cloak x-anchor.right-start.offset.20="$refs.railItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}" x-on:click.outside="subnavigationOpen = false">
+                                        {% for subitem in item.items %}
+                                            {% if subitem.has_permission %}
+                                                <li class="flex flex-row items-center gap-3 h-[30px] mx-1 rounded-default text-default hover:bg-base-100 hover:text-font-important-light dark:hover:bg-base-700 dark:hover:text-font-important-dark">
+                                                    <a href="{% if subitem.link_callback %}{{ subitem.link_callback }}{% else %}{{ subitem.link }}{% endif %}" class="flex items-center h-[30px] px-2 h-full w-full">
+                                                        {{ subitem.title }}
+                                                    </a>
+                                                </li>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
                             </li>
                         {% endif %}
                     {% endfor %}
