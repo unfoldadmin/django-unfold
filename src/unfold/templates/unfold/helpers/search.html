@@ -1,6 +1,6 @@
 {% load i18n %}
 
-{% if sidebar_show_search %}
+{% if sidebar_show_search and not sidebar_rail %}
     <div class="mb-2.5 mx-3 relative" x-on:click="$dispatch('opencommand')">
         <div class="bg-white border border-base-200 cursor-pointer flex flex-row items-center px-3 rounded-default relative shadow-xs w-full focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-primary-600 dark:bg-base-900 dark:border-base-700">
             <span class="material-symbols-outlined md-18 text-base-400">manage_search</span>
