@@ -385,6 +385,33 @@ def test_filters_datetime(
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
+    "date_from, date_to, expected",
+    [
+        [now().date(), now().date(), True],
+        [now().date() - timedelta(days=2), now().date() - timedelta(days=1), False],
+        [now().date() + timedelta(days=1), now().date() + timedelta(days=2), False],
+    ],
+)
+def test_filters_date_on_date_field(
+    admin_client, user_factory, date_from, date_to, expected
+):
+    user_factory.create(username="sample1@example.com", birth_date=now().date())
+
+    response = admin_client.get(
+        reverse_lazy("admin:example_filteruser_changelist"),
+        data={"birth_date_from": date_from, "birth_date_to": date_to},
+    )
+    assert response.status_code == HTTPStatus.OK
+    assert (
+        response.context_data["cl"]
+        .queryset.filter(username="sample1@example.com")
+        .exists()
+        is expected
+    )
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
     "filter_class",
     [RangeDateFilter, RangeDateTimeFilter],
 )
