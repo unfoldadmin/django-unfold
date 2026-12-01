@@ -1,0 +1,21 @@
+{% load i18n %}
+
+<div class="flex flex-row gap-2" x-data="{'colorWidget{{ widget.name }}': '{{ widget.value }}'}">
+    <div class="flex flex-row gap-2 max-w-2xl w-full">
+        <input type="text" name="{{ widget.name }}" x-model="colorWidget{{ widget.name }}" class="{% if widget.attrs.class %} {{ widget.attrs.class }}{% endif %} hidden">
+
+        <div class="border border-base-200 bg-striped cursor-pointer shadow-xs overflow-hidden relative rounded-default h-9.5 w-32 dark:border-base-800">
+            <div class="absolute inset-0" x-bind:style="{backgroundColor: colorWidget{{ widget.name }} }"></div>
+            <input type="color"
+                   x-bind:value="colorWidget{{ widget.name }} || '#000000'"
+                   x-on:input="if (!colorWidget{{ widget.name }} && $event.target.value === '#000000') {return;} colorWidget{{ widget.name }} = $event.target.value;"
+                   class="absolute border-none opacity-0 cursor-pointer w-full h-full">
+        </div>
+
+        <input type="text" class="{{ text_classes }}" x-model="colorWidget{{ widget.name }}">
+    </div>
+
+    <a x-on:click="colorWidget{{ widget.name }} = ''" class="bg-white border border-base-200 cursor-pointer flex items-center h-[38px] justify-center rounded-default select-none shadow-xs shrink-0 text-base-400 text-sm w-[38px] hover:text-base-700 dark:bg-base-900 dark:border-base-700 dark:text-base-500 dark:hover:text-base-200 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-600">
+        <span class="material-symbols-outlined">refresh</span>
+    </a>
+</div>

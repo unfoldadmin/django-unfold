@@ -359,6 +359,8 @@ class UnfoldAdminURLInputWidget(AdminURLFieldWidget):
 
 
 class UnfoldAdminColorInputWidget(AdminTextInputWidget):
+    template_name = "unfold/widgets/color.html"
+
     def __init__(self, attrs: dict[str, Any] | None = None) -> None:
         super().__init__(
             attrs={
@@ -369,6 +371,17 @@ class UnfoldAdminColorInputWidget(AdminTextInputWidget):
                 ),
             }
         )
+
+    def get_context(
+        self, name: str, value: Any, attrs: dict[str, Any] | None
+    ) -> dict[str, Any]:
+        context = super().get_context(name, value, attrs)
+        context.update(
+            {
+                "text_classes": " ".join(INPUT_CLASSES),
+            }
+        )
+        return context
 
 
 class UnfoldAdminUUIDInputWidget(AdminUUIDInputWidget):
