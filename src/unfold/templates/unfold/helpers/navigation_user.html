@@ -11,13 +11,13 @@
         {% include "unfold/helpers/account_links.html" %}
     </nav>
 
-    <div class="cursor-pointer flex flex-row gap-3 items-center justify-center min-h-[64px] -mx-6 -my-3 px-6 py-3 hover:bg-base-100 dark:hover:bg-base-800 group-[.rail]:px-0 group-[.rail]:mx-0"
-         x-on:click="if (!$event.target.closest('a')) { openUserLinks = !openUserLinks }"
-         x-bind:class="{'bg-base-100 dark:bg-base-800': openUserLinks}">
+
+    <div class="group/navigation-user cursor-pointer flex flex-row gap-3 items-center justify-center relative min-h-[64px] -mx-6 -my-3 px-6 py-3 group-[.rail]:px-0 group-[.rail]:mx-0" x-on:click="if (!$event.target.closest('a')) { openUserLinks = !openUserLinks }">
+        <div class="absolute left-3 right-3 bottom-1.5 top-1.5 rounded-default z-0 group-hover/navigation-user:bg-base-100 dark:group-hover/navigation-user:bg-base-800 z-0" x-bind:class="{'bg-base-100 dark:bg-base-800': openUserLinks}"></div>
 
         {% include "unfold/helpers/avatar.html" with user=request.user %}
 
-        <div class="flex flex-col select-none min-w-0 group-[.rail]:hidden">
+        <div class="flex flex-col select-none min-w-0 relative group-[.rail]:hidden">
             <div class="font-semibold text-important tracking-tight truncate">
                 {{ request.user.get_full_name|default:request.user.get_username }}
             </div>
@@ -29,8 +29,9 @@
             {% endif %}
         </div>
 
-        <span class="material-symbols-outlined group-[.rail]:hidden ml-auto select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
+        <span class="material-symbols-outlined group-[.rail]:hidden ml-auto relative select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
             unfold_more
         </span>
+
     </div>
 </div>
