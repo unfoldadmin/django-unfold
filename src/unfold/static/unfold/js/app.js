@@ -615,11 +615,7 @@ const warnWithoutSaving = () => {
 	const form = document.querySelector("form.warn-unsaved-form");
 
 	const checkFormChanged = () => {
-		const elements = document.querySelectorAll(
-			"form.warn-unsaved-form input, form.warn-unsaved-form select, form.warn-unsaved-form textarea",
-		);
-
-		for (const field of elements) {
+		for (const field of form.elements) {
 			field.addEventListener("input", () => {
 				formChanged = true;
 			});
