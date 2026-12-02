@@ -4,7 +4,7 @@
     <div class="flex flex-row gap-2 max-w-2xl w-full">
         <input type="text" name="{{ widget.name }}" x-model="colorWidget{{ widget.name }}" class="{% if widget.attrs.class %} {{ widget.attrs.class }}{% endif %} hidden">
 
-        <div class="border border-base-200 bg-striped cursor-pointer shadow-xs overflow-hidden relative rounded-default h-9.5 w-32 dark:border-base-800">
+        <div class="border border-base-200 bg-striped cursor-pointer shadow-xs overflow-hidden relative rounded-default h-9.5 w-32 dark:border-base-800" x-bind:style="{borderColor: colorWidget{{ widget.name }} }">
             <div class="absolute inset-0" x-bind:style="{backgroundColor: colorWidget{{ widget.name }} }"></div>
             <input type="color"
                    x-bind:value="colorWidget{{ widget.name }} || '#000000'"
