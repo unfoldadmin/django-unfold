@@ -794,7 +794,7 @@ div.djangoql-completion .syntax-help {
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav {
-  @apply border-0 flex flex-row gap-1.5 m-0 ml-59 -mb-1.5 mt-3 p-0;
+  @apply border-0 flex flex-row gap-1.5 m-0 -mb-1.5 mt-3 p-0 ml-3 lg:ml-0 lg:ml-59;
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav li {
@@ -802,11 +802,11 @@ div.djangoql-completion .syntax-help {
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav li a {
-  @apply border border-base-200 bg-transparent font-medium h-[22px] m-0 px-2 py-0.5 rounded-default shadow-xs text-important dark:border-base-700;
+  @apply border border-base-200 bg-transparent font-medium h-[22px] m-0 px-2 py-0.5 rounded-default shadow-xs text-important dark:border-base-700 hover:bg-base-100/80 dark:hover:bg-base-800/80;
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav li.ui-tabs-active a {
-  @apply bg-primary-600 border-primary-600 cursor-default text-important px-2 py-0.5 text-white top-0;
+  @apply bg-primary-600 border-primary-600 cursor-default shadow-none text-important px-2 py-0.5 text-white top-0;
 }
 
 /*******************************************************
