@@ -35,7 +35,7 @@ repos:
       - id: django-upgrade
         args: ['--target-version', '5.2']
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.32.0
+    rev: v1.33.1
     hooks:
       - id: zizmor
   - repo: https://github.com/tox-dev/pyproject-fmt
