@@ -2,9 +2,8 @@
 
 <div class="group/navigation-header border-b border-base-200 flex gap-3 relative items-center h-[65px] mb-4 dark:border-base-800 px-3 group-[.rail]:px-0 {% element_classes 'navigation_header' %}">
     <div class="bg-transparent flex font-semibold gap-3 justify-center grow min-w-0 h-[64px] items-center px-3 {% if site_dropdown %}cursor-pointer -mx-3 px-6 group-[.rail]:mx-0 group-[.rail]:px-0{% endif %}" {% if site_dropdown %}x-on:click="siteDropdownOpen = !siteDropdownOpen"{% endif %}>
-
         {% if site_dropdown %}
-            <div class="absolute left-3 right-3 bottom-1.5 top-1.5 rounded-default z-0 group-hover/navigation-header:bg-base-100 dark:group-hover/navigation-header:bg-base-800" x-bind:class="{'bg-base-100 dark:bg-base-800': siteDropdownOpen}"></div>
+            <div class="absolute left-3 right-3 bottom-1.5 top-1.5 rounded-default z-0 group-hover/navigation-header:left-1.5 group-hover/navigation-header:right-1.5 group-hover/navigation-header:bg-base-100 dark:group-hover/navigation-header:bg-base-800" x-bind:class="{'bg-base-100 dark:bg-base-800': siteDropdownOpen}"></div>
         {% endif %}
 
         {% if site_logo %}
