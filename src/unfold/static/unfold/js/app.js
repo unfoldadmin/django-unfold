@@ -168,13 +168,18 @@ function isFilterModalOpen() {
 	return false;
 }
 
+// Same breakpoint as the Tailwind `xl:` classes of the sidebar
+function isSidebarInline() {
+	return window.matchMedia("(min-width: 80rem)").matches;
+}
+
 function theme(defaultTheme = "auto") {
 	const themeLocked = defaultTheme !== "auto";
 
 	return {
 		sidebarWidth: localStorage.getItem("sidebarWidth") || 288,
 		sidebarOpen() {
-			if (window.innerWidth <= 1280) {
+			if (!isSidebarInline()) {
 				return false;
 			} else {
 				const sidebarOpenValue = localStorage.getItem("sidebarOpen");
@@ -188,7 +193,7 @@ function theme(defaultTheme = "auto") {
 		sidebarToggle() {
 			this.sidebarOpen = !this.sidebarOpen;
 
-			if (window.innerWidth > 1280) {
+			if (isSidebarInline()) {
 				localStorage.setItem("sidebarOpen", this.sidebarOpen ? "1" : "0");
 			}
 		},
@@ -220,7 +225,7 @@ function theme(defaultTheme = "auto") {
 		},
 		themeBindings: {
 			["x-resize.window"]() {
-				if (window.innerWidth <= 1280) {
+				if (!isSidebarInline()) {
 					this.sidebarOpen = false;
 				} else {
 					this.sidebarOpen =
