@@ -1,6 +1,53 @@
 # CHANGELOG
 
 
+## v0.112.0 (2026-12-07)
+
+### Bug Fixes
+
+- Close icon position on mobile sidebar
+  ([#2443](https://github.com/unfoldadmin/django-unfold/pull/2443),
+  [`e25a0cc`](https://github.com/unfoldadmin/django-unfold/commit/e25a0cc778af0189b5a4cfe76b1b961a05f5e2d8))
+
+- Colorpicker border color ([#2453](https://github.com/unfoldadmin/django-unfold/pull/2453),
+  [`481506b`](https://github.com/unfoldadmin/django-unfold/commit/481506b1ead63135f10cb7bc7ac98488f33f2eab))
+
+- Command search models only view ([#2460](https://github.com/unfoldadmin/django-unfold/pull/2460),
+  [`502ef6f`](https://github.com/unfoldadmin/django-unfold/commit/502ef6f71baa16e965633cf760d4ae443583d251))
+
+- Modeltranslation tabs hover ([#2454](https://github.com/unfoldadmin/django-unfold/pull/2454),
+  [`81e4184`](https://github.com/unfoldadmin/django-unfold/commit/81e4184c0d28b002910b1827ee8a5b325fdca1b8))
+
+- Range date filter on date field ([#2446](https://github.com/unfoldadmin/django-unfold/pull/2446),
+  [`af450fa`](https://github.com/unfoldadmin/django-unfold/commit/af450fadbe4dab7d2076a8f44615c20fa2ffd758))
+
+- Sidebar icon alignment / hovers ([#2448](https://github.com/unfoldadmin/django-unfold/pull/2448),
+  [`5152839`](https://github.com/unfoldadmin/django-unfold/commit/51528391244953c5314447f013b7d3d06ce20990))
+
+- Sidebar rail hovers ([#2459](https://github.com/unfoldadmin/django-unfold/pull/2459),
+  [`1eaf219`](https://github.com/unfoldadmin/django-unfold/commit/1eaf219aa7c4a09388ac2e1c19ea496a8b908226))
+
+- Site header text truncate ([#2452](https://github.com/unfoldadmin/django-unfold/pull/2452),
+  [`25af321`](https://github.com/unfoldadmin/django-unfold/commit/25af3217f10ad0f1e5bbe3b00e4005c475a636b7))
+
+### Features
+
+- Advanced colorpicker ([#2444](https://github.com/unfoldadmin/django-unfold/pull/2444),
+  [`1e8772e`](https://github.com/unfoldadmin/django-unfold/commit/1e8772eb3a8fbb17b0e9964ac9addc7debe7cb72))
+
+- Change sidebar close/open icon ([#2442](https://github.com/unfoldadmin/django-unfold/pull/2442),
+  [`86220a4`](https://github.com/unfoldadmin/django-unfold/commit/86220a4428bc550984edf372e58f9b4bef206c06))
+
+- Redesigned modeltranslation tabs ([#2451](https://github.com/unfoldadmin/django-unfold/pull/2451),
+  [`4923735`](https://github.com/unfoldadmin/django-unfold/commit/49237350594efb3e5dc2de9274b83dd3f99ebc8c))
+
+- Redesigned sidebar hovers ([#2455](https://github.com/unfoldadmin/django-unfold/pull/2455),
+  [`65881b0`](https://github.com/unfoldadmin/django-unfold/commit/65881b0cbccebac17385008290183aaa6525fad5))
+
+- Sidebar rail ([#2441](https://github.com/unfoldadmin/django-unfold/pull/2441),
+  [`d1a1eb3`](https://github.com/unfoldadmin/django-unfold/commit/d1a1eb3e4b2ace291c818825a276fb12c09bf6d7))
+
+
 ## v0.111.0 (2026-11-25)
 
 ### Bug Fixes
