@@ -199,6 +199,9 @@ class UnfoldAdminSite(AdminSite):
                 if admin_instance is None or admin_instance in EMPTY_VALUES:
                     continue
 
+                if not admin_instance.has_view_permission(request):
+                    continue
+
                 search_fields = admin_instance.get_search_fields(request)
 
                 if not search_fields:
