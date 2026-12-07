@@ -104,6 +104,32 @@ def test_command_search_model_with_permission(admin_client, staff_user, tag_fact
     assert "sample-test-tag-with-permission" in response.content.decode()
 
 
+@override_settings(
+    UNFOLD={
+        **CONFIG_DEFAULTS,
+        **{
+            "COMMAND": {
+                "search_models": True,
+            }
+        },
+    }
+)
+@pytest.mark.django_db
+def test_command_search_model_only_add_permission(
+    admin_client, staff_user, tag_factory
+):
+    add_tag_permission = Permission.objects.get(codename="add_tag")
+    staff_user.user_permissions.add(add_tag_permission)
+
+    admin_client.force_login(staff_user)
+    tag_factory(name="sample-test-tag-with-add-permission")
+    response = admin_client.get(
+        reverse("admin:search") + "?s=sample-test-tag-with-add-permission"
+    )
+    assert response.status_code == HTTPStatus.OK
+    assert "sample-test-tag-with-add-permission" not in response.content.decode()
+
+
 @pytest.mark.django_db
 @override_settings(
     CACHES={"default": {"BACKEND": "django.core.cache.backends.dummy.DummyCache"}}
