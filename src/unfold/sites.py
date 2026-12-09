@@ -91,6 +91,7 @@ class UnfoldAdminSite(AdminSite):
                 "show_history"
             ),
             "sidebar_rail": self._get_value(sidebar_config.get("rail"), request),
+            "sidebar_dark": self._get_value(sidebar_config.get("dark"), request),
             "sidebar_show_all_applications": self._get_value(
                 sidebar_config.get("show_all_applications"), request
             ),
