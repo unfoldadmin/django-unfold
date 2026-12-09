@@ -34,11 +34,11 @@
                                     {% endif %}
 
                                     {% if item.items|is_list and item.items|length > 0 %}
-                                        <span class="absolute border-4 border-transparent border-l-base-400 h-0 w-0 dark:border-l-base-700 -right-1.5 top-1/2 -translate-y-1/2"></span>
+                                        <span class="absolute border-4 border-transparent border-l-base-400 h-0 w-0 dark:border-l-base-700 -right-2 top-1/2 -translate-y-1/2 dark:border-l-white/[.06]"></span>
                                     {% endif %}
 
                                     <template x-teleport="body">
-                                        <span x-cloak x-show="linkTitleOpen && subnavigationOpen != 'navItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}'" x-transition x-anchor.right.offset.-1="$refs.railItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}" class="pointer-events-none bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
+                                        <span x-cloak x-show="linkTitleOpen && subnavigationOpen != 'navItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}'" x-transition x-anchor.right.offset.-1="$refs.railItem{{ forloop.parentloop.counter0 }}_{{ forloop.counter0 }}" class="{% if sidebar_dark %}dark{% endif %} pointer-events-none bg-base-900 py-1 px-2 relative rounded-default text-xs text-white whitespace-nowrap z-[1000] dark:bg-base-700 after:absolute after:border-3 after:border-base-900 after:left-0 after:-translate-x-1/2 after:-translate-y-1/2 after:h-0 after:rotate-45 after:top-1/2 after:w-0 after:z-[1000] dark:after:border-base-700">
                                             {{ item.title|safe }}
                                         </span>
                                     </template>
