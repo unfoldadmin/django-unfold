@@ -174,7 +174,7 @@ function theme(defaultTheme = "auto") {
 	return {
 		sidebarWidth: localStorage.getItem("sidebarWidth") || 288,
 		sidebarOpen() {
-			if (window.innerWidth <= 1280) {
+			if (window.innerWidth < 1280) {
 				return false;
 			} else {
 				const sidebarOpenValue = localStorage.getItem("sidebarOpen");
