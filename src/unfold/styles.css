@@ -911,7 +911,7 @@ div.jsoneditor-tree,
 }
 
 .jsoneditor .jsoneditor-search .jsoneditor-frame .jsoneditor-refresh {
-  @apply bg-none ml-1;
+  @apply bg-none ms-1;
 }
 
 .jsoneditor .jsoneditor-search .jsoneditor-frame .jsoneditor-refresh:after {
