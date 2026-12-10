@@ -547,19 +547,19 @@ tr:has(.selector) > td.field-tabular {
 }
 
 .select2-container.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__clear {
-  @apply m-0 mr-3 top-0;
+  @apply m-0 me-3 top-0 rtl:left-0 rtl:right-auto;
 }
 
 .select2-container.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__rendered {
-  @apply pl-1 pr-6 py-0 pt-1;
+  @apply ps-1 pe-6 py-0 pt-1;
 }
 
 .select2-container.select2-container--admin-autocomplete .select2-selection--single .select2-selection__rendered {
   @apply pr-8;
 }
 
-.select2-container--admin-autocomplete .select2-selection--multiple li.select2-selection__choice {
-  @apply bg-base-100 block font-medium h-7 leading-7 m-0 mr-1 mb-1 px-2 shadow-inner text-sm text-base-600 hover:text-base-700 truncate dark:bg-base-800 dark:text-base-300 dark:hover:text-base-200;
+.select2-container.select2-container--admin-autocomplete .select2-selection--multiple li.select2-selection__choice {
+  @apply bg-base-100 block font-medium h-7 leading-7 m-0 me-1 mb-1 px-2 shadow-inner text-sm text-base-600 hover:text-base-700 truncate dark:bg-base-800 dark:text-base-300 dark:hover:text-base-200;
 }
 
 .select2-container--admin-autocomplete .select2-selection--multiple li.select2-selection__choice .select2-selection__choice__remove {
@@ -573,7 +573,7 @@ tr:has(.selector) > td.field-tabular {
 }
 
 .select2-container--admin-autocomplete .select2-selection--multiple li.select2-search--inline .select2-search__field {
-  @apply m-0 h-7 ml-2 text-base-500 text-sm;
+  @apply m-0 h-7 ms-2 text-base-500 text-sm;
 }
 
 /*******************************************************
