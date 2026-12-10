@@ -1111,7 +1111,7 @@ div.jsoneditor-tree,
 }
 
 .jsoneditor-modal.pico-content .pico-close {
-  @apply !text-[0px] !text-icon -mt-[13px] mr-2 hover:!text-important;
+  @apply !text-[0px] !text-icon -mt-[13px] me-2 hover:!text-important rtl:end-[7px]! rtl:start-auto!;
 }
 
 .jsoneditor-modal.pico-content .pico-close:after {
