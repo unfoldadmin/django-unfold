@@ -1,0 +1,379 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 09:29+0100\n"
+"PO-Revision-Date: 2026-12-10 08:57+0100\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
+
+#: admin/base.py:49
+msgid "Select record"
+msgstr "Vybrať záznam"
+
+#: admin/base.py:116
+msgid "Invalid filter has been entered."
+msgstr "Bol zadaný neplatný filter."
+
+#: admin/mixins/dataset_model_admin.py:75
+msgid "Dataset not found. No action performed."
+msgstr "Sada údajov sa nenašla. Nebola vykonaná žiadna akcia."
+
+#: admin/mixins/formfield_model_admin.py:56
+#: admin/mixins/formfield_model_admin.py:75
+msgid "Select value"
+msgstr "Vyberte hodnotu"
+
+#: admin/mixins/formfield_model_admin.py:145
+#, python-brace-format
+msgid "Field <strong class=\"font-semibold\">{field_name}</strong> is not an autocomplete field. Please add it to the `autocomplete_fields` list."
+msgstr "Pole <strong class=\"font-semibold\">{field_name}</strong> nie je pole s automatickým dopĺňaním. Pridajte ho do zoznamu `autocomplete_fields`."
+
+#: admin/mixins/nested_inlines_model_admin.py:36
+msgid "You can not create nested object without parent"
+msgstr "Vnorený objekt nie je možné vytvoriť bez nadradeného objektu."
+
+#: contrib/filters/forms.py:183
+msgid "Value"
+msgstr "Hodnota"
+
+#: contrib/filters/forms.py:212 contrib/filters/forms.py:251
+msgid "From"
+msgstr "Od"
+
+#: contrib/filters/forms.py:223 contrib/filters/forms.py:261
+msgid "To"
+msgstr "Do"
+
+#: contrib/filters/forms.py:285
+msgid "Date from"
+msgstr "Dátum od"
+
+#: contrib/filters/forms.py:290 contrib/filters/forms.py:306 widgets.py:607
+#: widgets.py:652
+msgid "Time"
+msgstr "Čas"
+
+#: contrib/filters/forms.py:301
+msgid "Date to"
+msgstr "Dátum do"
+
+#: contrib/filters/templates/unfold/filters/filters_numeric_slider.html:22
+msgid "Not enough data."
+msgstr "Nedostatok údajov."
+
+#: contrib/forms/templates/unfold/forms/array.html:30
+msgid "Add new item"
+msgstr "Pridať novú položku"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:7
+msgid "Paragraph"
+msgstr "Odsek"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:11
+msgid "Underlined"
+msgstr "Podčiarknuté"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:15
+msgid "Bold"
+msgstr "Tučné"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:19
+msgid "Italic"
+msgstr "Kurzíva"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:23
+msgid "Strike"
+msgstr "Prečiarknuté"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:27
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:98
+msgid "Link"
+msgstr "Odkaz"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:35
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:39
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:43
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:47
+msgid "Heading"
+msgstr "Nadpis"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:55
+msgid "Quote"
+msgstr "Citácia"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:59
+msgid "Code"
+msgstr "Kód"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:63
+msgid "Unordered list"
+msgstr "Nečíslovaný zoznam"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:67
+msgid "Ordered list"
+msgstr "Číslovaný zoznam"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:71
+msgid "Indent increase"
+msgstr "Zväčšiť odsadenie"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:75
+msgid "Indent decrease"
+msgstr "Zmenšiť odsadenie"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:83
+msgid "Undo"
+msgstr "Späť"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:87
+msgid "Redo"
+msgstr "Znova"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:95
+msgid "Enter an URL"
+msgstr "Zadajte URL adresu"
+
+#: contrib/forms/templates/unfold/forms/helpers/toolbar.html:102
+msgid "Unlink"
+msgstr "Odstrániť odkaz"
+
+#: forms.py:74
+msgid "Select action to run"
+msgstr "Vyberte akciu, ktorú chcete spustiť"
+
+#: forms.py:134
+#, python-brace-format
+msgid "Raw passwords are not stored, so there is no way to see this user’s password, but you can change the password using <a href=\"{}\" class=\"text-primary-600 dark:text-primary-500\">this form</a>."
+msgstr "Heslá sa neukladajú v čitateľnej podobe, takže heslo tohto používateľa nie je možné zobraziť, ale môžete ho zmeniť pomocou <a href=\"{}\" class=\"text-primary-600 dark:text-primary-500\">tohto formulára</a>."
+
+#: templates/admin/actions.html:23 templates/admin/dataset_actions.html:46
+msgid "Run the selected action"
+msgstr "Vykonať vybranú akciu"
+
+#: templates/admin/login.html:15
+msgid "Welcome back to"
+msgstr "Vitajte späť v"
+
+#: templates/admin/search_form.html:16 templates/unfold/helpers/command.html:20
+msgid "Type to search"
+msgstr "Píšte pre vyhľadávanie"
+
+#: templates/unfold/components/table.html:113
+msgid "No data"
+msgstr "Žiadne údaje"
+
+#: templates/unfold/helpers/app_list_all.html:11
+msgid "All applications"
+msgstr "Všetky aplikácie"
+
+#: templates/unfold/helpers/boolean.html:4
+msgid "True"
+msgstr "Áno"
+
+#: templates/unfold/helpers/boolean.html:4
+msgid "False"
+msgstr "Nie"
+
+#: templates/unfold/helpers/change_list_filter_actions.html:7
+msgid "Apply Filters"
+msgstr "Použiť filtre"
+
+#: templates/unfold/helpers/change_list_filter_button.html:5
+msgid "Filters"
+msgstr "Filtre"
+
+#: templates/unfold/helpers/command_help.html:6
+#: templates/unfold/helpers/shortcuts.html:88
+msgid "Navigate"
+msgstr "Navigovať"
+
+#: templates/unfold/helpers/command_help.html:17
+msgid "Select"
+msgstr "Vybrať"
+
+#: templates/unfold/helpers/command_help.html:27
+#: templates/unfold/helpers/shortcuts.html:123
+msgid "Clear"
+msgstr "Vymazať"
+
+#: templates/unfold/helpers/command_history.html:6
+msgid "Recent searches"
+msgstr "Nedávne vyhľadávania"
+
+#: templates/unfold/helpers/command_results.html:45
+msgid "Nothing matched your search"
+msgstr "Vyhľadávaniu nič nezodpovedá"
+
+#: templates/unfold/helpers/command_results.html:54
+#, python-format
+msgid "Found <strong>%(counter)s</strong> result in <strong>%(time)s</strong> seconds"
+msgid_plural "Found <strong>%(counter)s</strong> results in <strong>%(time)s</strong> seconds"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: templates/unfold/helpers/dialog.html:39
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: templates/unfold/helpers/dialog.html:50
+msgid "Submit"
+msgstr "Odoslať"
+
+#: templates/unfold/helpers/display_header.html:10
+msgid "Record picture"
+msgstr "Obrázok záznamu"
+
+#: templates/unfold/helpers/edit_inline/inline_delete_undo.html:5
+msgid "This item will be deleted."
+msgstr "Táto položka bude odstránená."
+
+#: templates/unfold/helpers/edit_inline/inline_delete_undo.html:8
+msgid "Click to cancel"
+msgstr "Kliknite pre zrušenie"
+
+#: templates/unfold/helpers/empty_results.html:14
+msgid "No results found"
+msgstr "Nenašli sa žiadne výsledky"
+
+#: templates/unfold/helpers/empty_results.html:18
+msgid "This page yielded into no results."
+msgstr "Táto stránka neobsahuje žiadne výsledky."
+
+#: templates/unfold/helpers/empty_results.html:32
+msgid "Reset filters"
+msgstr "Zrušiť filtre"
+
+#: templates/unfold/helpers/field_readonly_value_file.html:8
+#: templates/unfold/widgets/clearable_file_input.html:6
+msgid "Image preview"
+msgstr "Náhľad obrázka"
+
+#: templates/unfold/helpers/field_readonly_value_file.html:13
+msgid "Click to download"
+msgstr "Kliknite pre stiahnutie"
+
+#: templates/unfold/helpers/header_back_button.html:9
+#: templates/unfold/helpers/header_back_button.html:19
+msgid "Go back"
+msgstr "Naspäť"
+
+#: templates/unfold/helpers/pagination_infinite.html:5
+msgid "Previous"
+msgstr "Predchádzajúce"
+
+#: templates/unfold/helpers/pagination_infinite.html:9
+msgid "Next"
+msgstr "Ďalšie"
+
+#: templates/unfold/helpers/search.html:9
+msgid "Search apps and models..."
+msgstr "Hľadať aplikácie a modely..."
+
+#: templates/unfold/helpers/shortcuts.html:8
+msgid "Available shortcuts"
+msgstr "Dostupné skratky"
+
+#: templates/unfold/helpers/shortcuts.html:15
+msgid "Global shortcuts"
+msgstr "Globálne skratky"
+
+#: templates/unfold/helpers/shortcuts.html:20
+msgid "Open command tool"
+msgstr "Otvoriť príkazový nástroj"
+
+#: templates/unfold/helpers/shortcuts.html:32
+msgid "Open shortcuts list"
+msgstr "Otvoriť zoznam skratiek"
+
+#: templates/unfold/helpers/shortcuts.html:39
+msgid "Toggle sidebar"
+msgstr "Prepnúť bočný panel"
+
+#: templates/unfold/helpers/shortcuts.html:46
+msgid "Toggle dark/light mode"
+msgstr "Prepnúť tmavý/svetlý režim"
+
+#: templates/unfold/helpers/shortcuts.html:60
+msgid "Changelist shortcuts"
+msgstr "Skratky zoznamu záznamov"
+
+#: templates/unfold/helpers/shortcuts.html:65
+msgid "Toggle filter"
+msgstr "Prepnúť filter"
+
+#: templates/unfold/helpers/shortcuts.html:72
+msgid "Create new record"
+msgstr "Vytvoriť nový záznam"
+
+#: templates/unfold/helpers/shortcuts.html:82
+msgid "Command tool shortcuts"
+msgstr "Skratky príkazového nástroja"
+
+#: templates/unfold/helpers/shortcuts.html:99
+msgid "Open selection"
+msgstr "Otvoriť vybranú položku"
+
+#: templates/unfold/helpers/shortcuts.html:109
+msgid "Open selection in new tab"
+msgstr "Otvoriť vybranú položku na novej karte"
+
+#: templates/unfold/helpers/tab_items.html:16
+msgid "General"
+msgstr "Všeobecné"
+
+#: templates/unfold/helpers/theme_switch.html:9
+#: templates/unfold/helpers/theme_switch_dropdown.html:16
+msgid "Light"
+msgstr "Svetlý"
+
+#: templates/unfold/helpers/theme_switch.html:16
+#: templates/unfold/helpers/theme_switch_dropdown.html:23
+msgid "Dark"
+msgstr "Tmavý"
+
+#: templates/unfold/helpers/theme_switch.html:23
+#: templates/unfold/helpers/theme_switch_dropdown.html:30
+msgid "System"
+msgstr "Systém"
+
+#: templates/unfold/helpers/unauthenticated_header.html:6
+msgid "Return to site"
+msgstr "Vrátiť sa na stránku"
+
+#: templates/unfold/widgets/clearable_file_input.html:25
+#: templates/unfold/widgets/clearable_file_input_small.html:18
+msgid "Choose file to upload"
+msgstr "Vyberte súbor na nahratie"
+
+#: templates/unfold/widgets/password_toggle.html:5
+msgid "Toggle password visibility"
+msgstr "Prepnúť viditeľnosť hesla"
+
+#: templates/unfold_crispy/layout/table_inline_formset.html:75
+msgid "Add row"
+msgstr "Pridať riadok"
+
+#: templatetags/unfold.py:801
+msgid "Welcome"
+msgstr "Vitajte"
+
+#: widgets.py:606 widgets.py:647
+msgid "Date"
+msgstr "Dátum"
+
+#: widgets.py:1024
+msgid "Select currency"
+msgstr "Vyberte menu"
