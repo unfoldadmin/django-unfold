@@ -18,7 +18,7 @@
     bg-base-500/8 text-base-700 dark:bg-base-500/20 dark:text-base-200
 {% endif %} {% if class %} {{ class }}{% endif %}" {% if label_title %} title="{{ label_title }}"{% endif %}>
 {% if icon %}
-    <span class="material-symbols-outlined text-sm -ml-0.5 mr-0.5 align-[-3px]">{{ icon }}</span>
+    <span class="material-symbols-outlined text-sm -ml-0.5 mr-0.5 align-[-3px] rtl:ml-0.5 rtl:-mr-0.5">{{ icon }}</span>
 {% endif %}
 {{ text }}
 </{% if href %}a{% else %}span{% endif %}>
