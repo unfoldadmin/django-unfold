@@ -142,7 +142,7 @@ PROSE_CLASSES = [
     "whitespace-normal",
     "prose-sm",
     "prose-a:text-link",
-    "prose-blockquote:border-l-4",
+    "prose-blockquote:border-s-4",
     "prose-blockquote:not-italic",
     "prose-pre:bg-base-50",
     "prose-pre:rounded-default",
