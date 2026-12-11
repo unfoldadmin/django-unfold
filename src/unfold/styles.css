@@ -1003,6 +1003,18 @@ div.jsoneditor-tree,
 }
 
 /* Context menu */
+.jsoneditor-contextmenu:dir(rtl):has(.jsoneditor-expand, .jsoneditor-duplicate, .jsoneditor-remove) {
+  translate: -100% 0;
+
+  .jsoneditor-menu button {
+    @apply text-start;
+  }
+}
+
+.jsoneditor-contextmenu .jsoneditor-menu li ul:dir(rtl) {
+  @apply left-auto -right-2.5;
+}
+
 .jsoneditor-contextmenu .jsoneditor-menu {
   @apply !bg-white border border-base-200 overflow-clip rounded-default !py-1 !shadow-xs dark:!bg-base-800 dark:border-base-800;
 }
@@ -1032,7 +1044,7 @@ div.jsoneditor-tree,
 }
 
 .jsoneditor-contextmenu .jsoneditor-menu li button .jsoneditor-expand {
-  @apply !flex !items-center justify-center !m-0 !p-0 !top-0.5 !right-0.5;
+  @apply !flex !items-center justify-center !m-0 !p-0 !top-0.5 !end-0.5 rtl:!right-auto;
 }
 
 .jsoneditor .jsoneditor-selected,
@@ -1078,7 +1090,7 @@ div.jsoneditor-tree,
 
 
 .jsoneditor-contextmenu .jsoneditor-menu button.jsoneditor-expand {
-  @apply absolute !border-none right-0 top-0 hover:!bg-transparent;
+  @apply absolute !border-none end-0 top-0 hover:!bg-transparent;
 }
 
 .jsoneditor .jsoneditor-separator {
