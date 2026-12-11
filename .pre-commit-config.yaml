@@ -43,6 +43,6 @@ repos:
     hooks:
       - id: pyproject-fmt
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.112
+    rev: v1.1.0
     hooks:
       - id: ty
