@@ -1033,6 +1033,12 @@ const renderCharts = () => {
 		}
 		Chart.defaults.font.family = "Inter";
 		Chart.defaults.font.size = 12;
+		if (getComputedStyle(document.documentElement).direction === "rtl") {
+			Chart.defaults.plugins.legend.rtl = true;
+			Chart.defaults.plugins.legend.textDirection = "rtl";
+			Chart.defaults.plugins.tooltip.rtl = true;
+			Chart.defaults.plugins.tooltip.textDirection = "rtl";
+		}
 
 		const chartConfig = {
 			...CHART_OPTIONS,
