@@ -25,24 +25,24 @@
         </div>
 
         {% if action %}
-            <div class="ml-auto">
+            <div class="ms-auto">
                 {{ action }}
             </div>
         {% endif %}
     </div>
 {% endif %}
 
-<div class="grow relative{% if icon %} pl-8{% endif %}">
+<div class="grow relative{% if icon %} ps-8{% endif %}">
     {{ children }}
 
     {% if label %}
-        <div class="absolute right-0 top-0">
+        <div class="absolute end-0 top-0">
             {% component "unfold/helpers/label.html" with variant="primary" text=label %}{% endcomponent %}
         </div>
     {% endif %}
 
     {% if icon %}
-        <span class="material-symbols-outlined absolute -left-6 text-base-300 top-1/2 -translate-x-1/3 -translate-y-1/2 text-6xl! dark:text-base-500 {{ icon_class }}">{{ icon }}</span>
+        <span class="material-symbols-outlined absolute -left-6 text-base-300 top-1/2 -translate-x-1/3 -translate-y-1/2 text-6xl! dark:text-base-500 rtl:left-auto rtl:-right-6 rtl:translate-x-1/3 {{ icon_class }}">{{ icon }}</span>
     {% endif %}
 </div>
 
