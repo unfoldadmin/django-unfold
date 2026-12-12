@@ -2,13 +2,16 @@ from datetime import timedelta
 from http import HTTPStatus
 
 import pytest
+from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.urls import reverse_lazy
 from django.utils.timezone import now
+from example.admin import FilterUserAdmin
 from example.models import (
     ApprovalChoices,
     Category,
     ColorChoices,
+    FilterUser,
     Label,
     PriorityChoices,
     Project,
@@ -21,6 +24,8 @@ from unfold.contrib.filters.admin import (
     RangeDateFilter,
     RangeDateTimeFilter,
     RangeNumericFilter,
+    RelatedDropdownFilter,
+    RelatedOnlyDropdownFilter,
     SingleNumericFilter,
     SliderNumericFilter,
 )
@@ -145,6 +150,64 @@ def test_filters_related_dropdown_choices(
 
     for user in not_expected:
         assert not response.context_data["cl"].queryset.filter(username=user).exists()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("facet", [True, False])
+def test_filters_related_only_dropdown_choices(
+    admin_client, user_factory, profile_factory, facet
+):
+    profile1 = profile_factory.create(name="profile1")
+    profile2 = profile_factory.create(name="profile2")
+    profile3 = profile_factory.create(name="profile3")
+
+    user_factory.create(username="sample1@example.com", profile=profile1)
+    user_factory.create(username="sample2@example.com", profile=profile2)
+
+    response = admin_client.get(
+        reverse_lazy("admin:example_filteruser_changelist"),
+        data={"_facets": "True"} if facet else {},
+    )
+    assert response.status_code == HTTPStatus.OK
+
+    spec = next(
+        spec
+        for spec in response.context_data["cl"].filter_specs
+        if getattr(spec, "lookup_kwarg", None) == "profile__id__exact"
+    )
+    assert {pk for pk, _ in spec.lookup_choices} == {profile1.pk, profile2.pk}
+    assert profile3.pk not in {pk for pk, _ in spec.lookup_choices}
+
+
+@pytest.mark.django_db
+def test_filters_related_only_dropdown_choices_m2m(
+    admin_request, user_factory, category_factory
+):
+    category1 = category_factory.create(name="category1")
+    category2 = category_factory.create(name="category2")
+    category3 = category_factory.create(name="category3")
+
+    user_factory.create(username="sample1@example.com").categories.add(category1)
+    user_factory.create(username="sample2@example.com").categories.add(category2)
+
+    field = FilterUser._meta.get_field("categories")
+    model_admin = FilterUserAdmin(FilterUser, admin.site)
+
+    def lookup_choices(filter_class):
+        spec = filter_class(
+            field, admin_request, {}, FilterUser, model_admin, "categories"
+        )
+
+        return {pk for pk, _ in spec.lookup_choices}
+
+    # The regular dropdown still lists every related object...
+    assert lookup_choices(RelatedDropdownFilter) == {
+        category1.pk,
+        category2.pk,
+        category3.pk,
+    }
+    # ...while the related-only variant keeps only referenced objects.
+    assert lookup_choices(RelatedOnlyDropdownFilter) == {category1.pk, category2.pk}
 
 
 @pytest.mark.django_db

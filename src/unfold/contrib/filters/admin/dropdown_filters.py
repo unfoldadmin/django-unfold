@@ -151,5 +151,18 @@ class RelatedDropdownFilter(ValueMixin, DropdownMixin, admin.RelatedFieldListFil
         }
 
 
+class RelatedOnlyDropdownFilter(
+    RelatedDropdownFilter, admin.RelatedOnlyFieldListFilter
+):
+    """
+    Related dropdown limited to objects referenced by the changelist.
+
+    ``field_choices`` is taken from ``admin.RelatedOnlyFieldListFilter`` and is
+    built from ``ModelAdmin.get_queryset(request)``. Everything else, including
+    ``__init__``, ``queryset`` and ``choices``, comes from
+    ``RelatedDropdownFilter``.
+    """
+
+
 class MultipleRelatedDropdownFilter(MultiValueMixin, RelatedDropdownFilter):  # ty: ignore[incompatible-method-override]
     multiple = True

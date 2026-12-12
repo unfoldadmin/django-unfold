@@ -60,6 +60,7 @@ from unfold.contrib.filters.admin import (
     RangeNumericListFilter,
     RelatedCheckboxFilter,
     RelatedDropdownFilter,
+    RelatedOnlyDropdownFilter,
     SingleNumericFilter,
     SliderNumericFilter,
     TextFilter,
@@ -467,6 +468,7 @@ class FilterUserAdmin(UserAdmin):
         ("color", MultipleChoicesDropdownFilter),
         ("categories", RelatedDropdownFilter),
         ("labels", MultipleRelatedDropdownFilter),
+        ("profile", RelatedOnlyDropdownFilter),
         CustomPriorityDropdownFilter,
         CustomColorMultipleDropdownFilter,
         # Date/time filters
