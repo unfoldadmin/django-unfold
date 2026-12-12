@@ -30,10 +30,10 @@ class BaseDataset:
     @property
     def contents(self) -> str:
         if self.model_admin_instance.get_actions(self.request):
-            action_form = self.model_admin_instance.action_form(auto_id=None)
+            action_form = self.model_admin_instance.action_form(auto_id=False)
             action_form.fields[
                 "action"
-            ].choices = self.model_admin_instance.get_action_choices(self.request)
+            ].choices = self.model_admin_instance.get_action_choices(self.request)  # ty: ignore[missing-attribute]
         else:
             action_form = None
 

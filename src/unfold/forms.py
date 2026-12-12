@@ -3,12 +3,11 @@ from typing import Any, Union
 
 from django import VERSION as DJANGO_VERSION
 from django import forms
-from django.contrib.admin.forms import (
-    AdminAuthenticationForm,
-)
+from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.admin.forms import (
     AdminPasswordChangeForm as BaseAdminOwnPasswordChangeForm,
 )
+from django.contrib.admin.helpers import ActionForm as BaseActionForm
 from django.contrib.admin.helpers import AdminForm as BaseAdminForm
 from django.contrib.admin.helpers import Fieldline as BaseFieldline
 from django.contrib.admin.helpers import Fieldset as BaseFieldset
@@ -48,7 +47,7 @@ class UnfoldReadOnlyPasswordHashWidget(ReadOnlyPasswordHashWidget):
     pass
 
 
-class ActionForm(forms.Form):
+class ActionForm(BaseActionForm):
     action = forms.ChoiceField(
         label="",
         widget=UnfoldAdminSelectWidget(
