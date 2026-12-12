@@ -13,19 +13,19 @@
                 {% for model in app.models %}
                     <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path %} current-model{% endif %} *:border-b *:border-base-200 dark:*:border-base-800 last:*:border-b-0 hover:bg-base-50 dark:hover:bg-white/[.02]">
                         {% if model.admin_url %}
-                            <th scope="row" class="font-normal px-3 py-2.5 text-left text-important">
+                            <th scope="row" class="font-normal px-3 py-2.5 text-start text-important">
                                 <a href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>
                                     {{ model.name }}
                                 </a>
                             </th>
                         {% else %}
-                            <th scope="row" class="font-normal px-3 py-2.5 text-left text-important">
+                            <th scope="row" class="font-normal px-3 py-2.5 text-start text-important">
                                 {{ model.name }}
                             </th>
                         {% endif %}
 
-                        <td class="pl-3 text-right w-px">
-                            <div class="flex flex-row items-center ml-auto justify-end text-icon *:border-l *:flex *:items-center *:justify-center *:h-[22px] *:w-[40px] *:hover:text-primary-600 *:dark:border-base-700 *:dark:hover:text-primary-500 *:first:border-l-0">
+                        <td class="ps-3 text-right w-px">
+                            <div class="flex flex-row items-center ml-auto justify-end text-icon *:border-s *:flex *:items-center *:justify-center *:h-[22px] *:w-[40px] *:hover:text-primary-600 *:dark:border-base-700 *:dark:hover:text-primary-500 *:first:border-s-0">
                                 {% if model.admin_url and show_changelinks %}
                                     {% if model.view_only %}
                                         <a href="{{ model.admin_url }}" class="viewlink" title="{% translate 'View' %} ">
