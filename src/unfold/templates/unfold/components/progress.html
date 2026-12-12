@@ -8,7 +8,7 @@
             {% endif %}
 
             {% if description %}
-                <strong class="bg-base-100 font-medium text-font-important-light ml-auto px-1.5 py-1 rounded-default text-xs dark:text-font-important-dark dark:bg-base-800">
+                <strong class="bg-base-100 font-medium text-font-important-light ms-auto px-1.5 py-1 rounded-default text-xs dark:text-font-important-dark dark:bg-base-800">
                     {{ description }}
                 </strong>
             {% endif %}
@@ -19,7 +19,7 @@
         <div class="flex flex-row overflow-hidden rounded-default {% if separated_items %}gap-1.5{% else %}bg-base-100 dark:bg-base-800{% endif %}">
             {% if items %}
                 {% for item in items %}
-                    <div class="h-1.5 bg-primary-600 z-10 dark:bg-primary-500 {% if separated_items %}rounded-default{% else %}last:rounded-r-default{% endif %} {{ item.progress_class }}" title="{% if item.title %}{{ item.title }}: {% endif %}{{ item.value }}%" style="width: {{ item.value }}%"></div>
+                    <div class="h-1.5 bg-primary-600 z-10 dark:bg-primary-500 {% if separated_items %}rounded-default{% else %}last:rounded-e-default{% endif %} {{ item.progress_class }}" title="{% if item.title %}{{ item.title }}: {% endif %}{{ item.value }}%" style="width: {{ item.value }}%"></div>
                 {% endfor %}
             {% elif value %}
                 <div class="h-1.5 bg-primary-600 rounded-default z-10 {% if separated_items %}rounded-default{% else %}last:rounded-r-default{% endif %} dark:bg-primary-500 {{ progress_class }}" title="{% if title %}{{ title }}: {% endif %}{{ value }}%" style="width: {{ value }}%"></div>
