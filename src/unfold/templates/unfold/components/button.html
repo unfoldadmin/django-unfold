@@ -30,6 +30,6 @@ class="font-medium inline-flex group items-center gap-1 relative rounded-default
 {% endif %}
 {% if class %} {{ class }}{% endif %}" {% include "unfold/helpers/attrs.html" %} {% if extra_attrs %}{{ extra_attrs }}{% endif %}>
 
-{% if icon %}<span class="material-symbols-outlined {% if size == "lg"%}-ml-2{% else %}-ml-0.5{% endif %}">{{ icon }}</span> {% endif %}
+{% if icon %}<span class="material-symbols-outlined {% if size == "lg"%}-ml-2 rtl:ml-0 rtl:-mr-2{% else %}-ml-0.5 rtl:ml-0 rtl:-mr-0.5{% endif %}">{{ icon }}</span> {% endif %}
 {{ children }}
 </{% if href %}a{% else %}button{% endif%}>
