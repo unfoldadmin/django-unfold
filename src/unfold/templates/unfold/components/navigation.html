@@ -3,7 +3,7 @@
         {% for item in items %}
             <a href="{{ item.link }}" class="flex flex-row font-medium items-center px-2.5 py-[5px] rounded-default transition-colors {% if item.active %} bg-white shadow-xs text-font-important-light hover:bg-white dark:bg-base-900 dark:hover:bg-base-900 dark:text-font-important-dark{% else %}hover:bg-base-700/[.04] dark:hover:bg-white/[.04]{% endif %}">
                 {% if item.icon %}
-                    <span class="material-symbols-outlined{% if item.title %} mr-2{% endif %}">{{ item.icon }}</span>
+                    <span class="material-symbols-outlined{% if item.title %} mr-2 rtl:mr-0 rtl:ml-2{% endif %}">{{ item.icon }}</span>
                 {% endif %}
 
                 {% if item.title %}
