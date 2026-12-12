@@ -167,6 +167,6 @@ publish.upload_to_vcs_release = false
 changelog.exclude_commit_patterns = [
   "chore: version bump",
   '''chore(?:\(deps\))?: .+''',
-  '''chore(?:\(deps-dev\))?: .+'''
+  '''chore(?:\(deps-dev\))?: .+''',
 ]
 changelog.mode = "init"
