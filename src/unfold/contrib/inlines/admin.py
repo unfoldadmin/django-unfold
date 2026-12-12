@@ -93,7 +93,7 @@ class NonrelatedInlineMixin[ParentT: Model, InstanceT: Model](InlineModelAdmin):
                     collector = NestedObjects(using=using)
                     if self.instance._state.adding:
                         return
-                    collector.collect([self.instance])  # type: ignore
+                    collector.collect([self.instance])
                     if collector.protected:
                         objs = []
                         for p in collector.protected:
