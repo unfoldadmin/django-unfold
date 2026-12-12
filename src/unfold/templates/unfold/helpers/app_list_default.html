@@ -13,8 +13,8 @@
                 {% for model in app.models %}
                     <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path %} current-model{% endif %} *:border-b *:border-base-200 dark:*:border-base-800 last:*:border-b-0 hover:bg-base-50 dark:hover:bg-white/[.02]">
                         {% if model.admin_url %}
-                            <th scope="row" class="font-normal px-3 py-2.5 text-start text-important">
-                                <a href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>
+                            <th scope="row" class="font-normal text-start text-important">
+                                <a href="{{ model.admin_url }}" class="block px-3 py-2.5" {% if model.admin_url in request.path %} aria-current="page"{% endif %}>
                                     {{ model.name }}
                                 </a>
                             </th>
