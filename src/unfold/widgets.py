@@ -1041,9 +1041,14 @@ try:
             based_fields = kwargs.pop("based_fields", [])
             super().__init__(
                 attrs={
+                    "dir": "ltr",
                     **(attrs or {}),
                     "class": " ".join(
-                        [*INPUT_CLASSES, attrs.get("class", "") if attrs else ""]
+                        [
+                            *INPUT_CLASSES,
+                            "rtl:text-right",
+                            attrs.get("class", "") if attrs else "",
+                        ]
                     ),
                 },
                 based_fields=based_fields,
