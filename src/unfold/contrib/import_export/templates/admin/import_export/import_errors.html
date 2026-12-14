@@ -20,7 +20,7 @@
                                     </div>
 
                                     {% if "traceback" in import_error_display %}
-                                        <span class="cursor-pointer ml-auto font-semibold" x-on:click="open = ! open">
+                                        <span class="cursor-pointer ms-auto font-semibold" x-on:click="open = ! open">
                                             {% trans "View traceback" %}
                                         </span>
                                     {% endif %}
@@ -28,7 +28,7 @@
                             {% endif %}
 
                             {% if "row" in import_error_display %}
-                                <code>
+                                <code dir="ltr">
                                     {{ error.row.values|join:", " }}
                                 </code>
                             {% endif %}
@@ -38,7 +38,7 @@
                     {% include "unfold/helpers/messages/error.html" with error=error_message %}
 
                     {% if "traceback" in import_error_display %}
-                        <div class="block border border-base-200 mb-4 rounded-default px-3 py-2.5 traceback dark:border-base-800" x-show="open">
+                        <div dir="ltr" class="block border border-base-200 mb-4 rounded-default px-3 py-2.5 traceback dark:border-base-800" x-show="open">
                             {{ error.traceback|format_traceback }}
                         </div>
                     {% endif %}
