@@ -12,7 +12,7 @@
     <div class="border border-base-200 mb-3 overflow-auto scrollbar-default w-full rounded-default shadow-xs dark:border-base-800">
         <table class="import-preview border-base-200 border-spacing-none border-separate w-full lg:border lg:rounded-default lg:shadow-xs lg:dark:border-base-800">
             <thead class="text-important whitespace-nowrap">
-                <tr class="*:font-semibold *:px-3 *:py-2 *:text-left">
+                <tr class="*:font-semibold *:px-3 *:py-2 *:text-start">
                     <th>
                         {% trans "Row" %}
                     </th>
@@ -66,7 +66,7 @@
                         </tr>
                     {% endif %}
 
-                    <tr class="data-row *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-left *:dark:border-base-800">
+                    <tr class="data-row *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-start *:dark:border-base-800">
                         <td>
                             {{ row.number }}
                         </td>
