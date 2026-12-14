@@ -49,7 +49,7 @@
     {% endif %}
 </div>
 
-<div id="command-results-note" class="ml-auto [&>strong]:font-semibold! [&>strong]:text-important">
+<div id="command-results-note" class="ms-auto [&>strong]:font-semibold! [&>strong]:text-important">
     {% if results %}
         {% blocktranslate count counter=page_obj.count with time=execution_time|floatformat:2 trimmed %}
             Found <strong>{{ counter }}</strong> result in <strong>{{ time }}</strong> seconds
