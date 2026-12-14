@@ -5,7 +5,7 @@
 <div class="border border-base-200 mb-3 overflow-auto scrollbar-default w-full rounded-default shadow-xs dark:border-base-800">
     <table id="change-history" class="border-spacing-none border-separate w-full">
         <thead class="font-semibold text-important whitespace-nowrap">
-            <tr class="*:font-semibold *:px-3 *:py-2 *:text-left">
+            <tr class="*:font-semibold *:px-3 *:py-2 *:text-start">
                 <th>
                     {% trans 'Date/time' %}
                 </th>
@@ -42,9 +42,9 @@
         {% for record in page_obj %}
             <tbody x-data="{rowOpen: false}">
                 {% with has_history_delta_changes=record.history_delta_changes|length %}
-                    <tr class="data-row {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} {% if has_history_delta_changes %}cursor-pointer{% endif %} relative *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-left *:dark:border-base-800" {% if has_history_delta_changes %}x-on:click="if (!$event.target.closest('a')) { rowOpen = !rowOpen }"{% endif %}>
+                    <tr class="data-row {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} {% if has_history_delta_changes %}cursor-pointer{% endif %} relative *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-start *:dark:border-base-800" {% if has_history_delta_changes %}x-on:click="if (!$event.target.closest('a')) { rowOpen = !rowOpen }"{% endif %}>
                         <td class="whitespace-nowrap w-3xs h-[45px]">
-                            <div class="absolute bg-primary-600 -bottom-px left-0 -top-px w-0.5" x-show="rowOpen"></div>
+                            <div class="absolute bg-primary-600 -bottom-px start-0 -top-px w-0.5" x-show="rowOpen"></div>
 
                             {{ record.history_date }}
                         </td>
@@ -99,7 +99,7 @@
 
                         <td class="w-px">
                             {% if has_history_delta_changes %}
-                                <span class="material-symbols-outlined select-none block! h-[18px] w-[18px] -rotate-90 transition-all" x-bind:class="rowOpen && 'rotate-0'">
+                                <span class="material-symbols-outlined select-none block! h-[18px] w-[18px] -rotate-90 rtl:rotate-90 transition-all" x-bind:class="rowOpen && 'rotate-0!'">
                                     expand_more
                                 </span>
                             {% endif %}
@@ -107,13 +107,13 @@
                     </tr>
 
                     {% if has_history_delta_changes %}
-                        <tr class="*:border-t *:border-base-200 *:font-normal *:text-left *:dark:border-base-800" x-show="rowOpen">
+                        <tr class="*:border-t *:border-base-200 *:font-normal *:text-start *:dark:border-base-800" x-show="rowOpen">
                             <td colspan="100" class="bg-base-200/10 border-t border-base-200 relative shadow-inner dark:border-base-800">
-                                <div class="absolute bg-primary-600 -bottom-px left-0 -top-px w-0.5"></div>
+                                <div class="absolute bg-primary-600 -bottom-px start-0 -top-px w-0.5"></div>
 
                                 <table class="w-full">
                                     <thead class="border-b border-base-200 dark:border-base-700">
-                                        <tr class="*:font-semibold *:px-3 *:py-2 *:text-important *:text-left">
+                                        <tr class="*:font-semibold *:px-3 *:py-2 *:text-important *:text-start">
                                             <th>
                                                 {% trans 'Field' %}
                                             </th>
