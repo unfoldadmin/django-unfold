@@ -11,7 +11,7 @@
         <div class="border border-base-200 border-spacing-none mb-3 overflow-auto scrollbar-default w-full rounded-default shadow-xs dark:border-base-800">
             <table id="user-permissions" class="border-spacing-none border-separate w-full">
                 <thead class="text-important whitespace-nowrap">
-                    <tr class="*:font-semibold *:px-3 *:py-2 *:text-left">
+                    <tr class="*:font-semibold *:px-3 *:py-2 *:text-start">
                         <th>
                             {% trans "User" %}
                         </th>
@@ -28,7 +28,7 @@
 
                 <tbody>
                     {% for user, user_perms in users_perms.items %}
-                        <tr class="data-row {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-left *:dark:border-base-800">
+                        <tr class="data-row {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-start *:dark:border-base-800">
                             <td class="h-[45px]">
                                 <span>
                                     {{ user }}
