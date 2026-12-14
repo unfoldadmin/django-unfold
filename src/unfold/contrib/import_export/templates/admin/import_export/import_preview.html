@@ -4,7 +4,7 @@
     <div class="border border-base-200 mb-3 overflow-auto scrollbar-default w-full rounded-default shadow-xs dark:border-base-800">
         <table class="import-preview-table border-spacing-none border-separate w-full">
             <thead class="text-important whitespace-nowrap">
-                <tr class="*:font-semibold *:px-3 *:py-2 *:text-left">
+                <tr class="*:font-semibold *:px-3 *:py-2 *:text-start">
                     <th></th>
 
                     {% for field in result.diff_headers %}
@@ -17,7 +17,7 @@
 
             <tbody>
                 {% for row in result.valid_rows %}
-                    <tr class="data-row {{ row.import_type }} {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-left *:dark:border-base-800">
+                    <tr class="data-row {{ row.import_type }} {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %} *:border-t *:border-base-200 *:font-normal *:px-3 *:py-2 *:text-start *:dark:border-base-800">
                         <td class="h-[45px]">
                             {% if row.import_type == 'new' %}
                                 {% trans "New" as label_title %}
