@@ -20,7 +20,7 @@
 
                 {% url "admin:index" as login_url %}
                 {% component "unfold/components/button.html" with href=login_url variant="primary" class="w-full" %}
-                    {% trans "Log in again" %} <span class="material-symbols-outlined relative right-0 transition-all group-hover:-right-1 text-sm">arrow_forward</span>
+                    {% trans "Log in again" %} <span class="material-symbols-outlined relative right-0 transition-all group-hover:-right-1 text-sm rtl:-scale-x-100 rtl:group-hover:right-1">arrow_forward</span>
                 {% endcomponent %}
             </div>
         </div>
