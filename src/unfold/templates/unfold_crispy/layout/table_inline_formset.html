@@ -21,7 +21,7 @@
                         <tr>
                             {% for field in formset.forms.0 %}
                                 {% if field.label and not field.is_hidden %}
-                                    <th for="{{ field.auto_id }}" class="align-middle font-semibold py-2 text-left text-font-important-light dark:text-font-important-dark whitespace-nowrap px-3 {% if field.name == "DELETE" %}w-0{% endif %}">
+                                    <th for="{{ field.auto_id }}" class="align-middle font-semibold py-2 text-start text-font-important-light dark:text-font-important-dark whitespace-nowrap px-3 {% if field.name == "DELETE" %}w-0{% endif %}">
                                         {{ field.label }}{% if field.field.required and not field|is_checkbox %} <span class="asteriskField">*</span>{% endif %}
                                     </th>
                                 {% endif %}
@@ -63,7 +63,7 @@
 
                     <tr id="{{ formset_id }}-add-row-wrapper">
                         <td colspan="100" class="border-t border-base-200 p-3 dark:border-base-800">
-                            <button type="button" id="{{ formset_id }}-add-row-button" data-formset-id="{{ formset_id }}" class="crispy-formset-add cursor-pointer flex items-center font-medium -ml-1.5 -my-1.5 select-none text-primary-600 dark:text-primary-500">
+                            <button type="button" id="{{ formset_id }}-add-row-button" data-formset-id="{{ formset_id }}" class="crispy-formset-add cursor-pointer flex items-center font-medium -ms-1.5 -my-1.5 select-none text-primary-600 dark:text-primary-500">
                                 <span class="flex items-center justify-center h-[38px] w-[38px]">
                                     <span class="material-symbols-outlined bg-primary-600 flex items-center justify-center rounded-full text-base text-white h-[18px] w-[18px]">add</span>
                                 </span>
