@@ -21,7 +21,7 @@
                        data-description="{{ item.description }}"
                        x-on:click="selectItem({% if command_show_history %}true{% else %}false{% endif %})">
                         {% if item.icon %}
-                            <span class="bg-white border border-base-300 h-8 mr-4 w-8 flex items-center justify-center rounded-default group-[.active]:bg-transparent group-[.active]:border-white/40 dark:bg-base-800 dark:border-base-700">
+                            <span class="bg-white border border-base-300 h-8 me-4 w-8 flex items-center justify-center rounded-default group-[.active]:bg-transparent group-[.active]:border-white/40 dark:bg-base-800 dark:border-base-700">
                                 <span class="material-symbols-outlined text-font-subtle-light text-sm dark:text-font-subtle-dark group-[.active]:text-white">
                                     {{ item.icon }}
                                 </span>
@@ -34,7 +34,7 @@
                             <span class="text-font-subtle-light dark:text-font-subtle-dark group-[.active]:text-white">{{ item.description|capfirst }}</span>
                         </span>
 
-                        <span class="material-symbols-outlined ml-auto text-sm transition-transform group-[.active]:text-white group-[.active]:-translate-x-[2px]">arrow_forward</span>
+                        <span class="material-symbols-outlined ml-auto text-sm transition-transform group-[.active]:text-white group-[.active]:-translate-x-[2px] rtl:ml-0 rtl:mr-auto rtl:-scale-x-100 rtl:group-[.active]:translate-x-[2px]">arrow_forward</span>
                     </a>
                 </li>
             {% endfor %}
