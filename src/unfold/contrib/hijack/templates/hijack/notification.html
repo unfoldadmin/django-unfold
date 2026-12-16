@@ -1,7 +1,7 @@
 {% load i18n static %}
 
 <div id="djhj" class="bottom-3.5 px-3 left-1/2 -translate-x-1/2 fixed max-w-screen z-90">
-    <div class="bg-primary-600 flex flex-row justify-between gap-4 items-center p-1.5 pl-3 rounded-default text-white dark:bg-primary-500">
+    <div class="bg-primary-600 flex flex-row justify-between gap-4 items-center p-1.5 ps-3 rounded-default text-white dark:bg-primary-500">
         <p class="truncate [&_em]:font-semibold [&_em]:not-italic">
             {% blocktrans trimmed with user=request.user %}
                 You are currently working on behalf of <em>{{ user }}</em>.
