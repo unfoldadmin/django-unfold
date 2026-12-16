@@ -790,7 +790,7 @@ div.djangoql-completion .syntax-help {
  django-modeltranslation
  *******************************************************/
 .ui-tabs {
-  @apply flex flex-col border-b border-base-200 border-dashed dark:border-base-700;
+  @apply flex flex-col border-b border-base-200 border-dashed dark:border-base-800;
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav {
@@ -802,7 +802,7 @@ div.djangoql-completion .syntax-help {
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav li a {
-  @apply border border-base-200 bg-transparent font-medium h-[22px] m-0 px-2 py-0.5 rounded-default shadow-xs text-important dark:border-base-700 hover:bg-base-100/80 dark:hover:bg-base-800/80;
+  @apply border border-base-200 bg-transparent font-medium h-[22px] lowercase m-0 px-2 py-0.5 rounded-default shadow-xs text-important dark:border-base-700 hover:bg-base-100/80 dark:hover:bg-base-800/80;
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav li.ui-tabs-active a {
