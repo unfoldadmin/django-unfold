@@ -177,3 +177,63 @@ def test_colors_full_rgb_conversion():
     assert context["colors"]["primary"][800] == "rgb(7, 89, 133)"
     assert context["colors"]["primary"][900] == "rgb(12, 74, 110)"
     assert context["colors"]["primary"][950] == "rgb(8, 47, 73)"
+
+
+@override_settings(
+    UNFOLD={
+        **CONFIG_DEFAULTS,
+        **{
+            "THEME_ACCENT": "blue",
+        },
+    }
+)
+def test_color_accent():
+    admin_site = UnfoldAdminSite()
+    request = RequestFactory().get("/rand")
+    request.user = AnonymousUser()
+    context = admin_site.each_context(request)
+
+    assert "colors" in context
+    assert "primary" in context["colors"]
+
+    assert context["colors"]["primary"][50] == "oklch(97% .014 254.604)"
+    assert context["colors"]["primary"][100] == "oklch(93.2% .032 255.585)"
+    assert context["colors"]["primary"][200] == "oklch(88.2% .059 254.128)"
+    assert context["colors"]["primary"][300] == "oklch(80.9% .105 251.813)"
+    assert context["colors"]["primary"][400] == "oklch(70.7% .165 254.624)"
+    assert context["colors"]["primary"][500] == "oklch(62.3% .214 259.815)"
+    assert context["colors"]["primary"][600] == "oklch(54.6% .245 262.881)"
+    assert context["colors"]["primary"][700] == "oklch(48.8% .243 264.376)"
+    assert context["colors"]["primary"][800] == "oklch(42.4% .199 265.638)"
+    assert context["colors"]["primary"][900] == "oklch(37.9% .146 265.522)"
+    assert context["colors"]["primary"][950] == "oklch(28.2% .091 267.935)"
+
+
+@override_settings(
+    UNFOLD={
+        **CONFIG_DEFAULTS,
+        **{
+            "THEME_BASE": "slate",
+        },
+    }
+)
+def test_color_base():
+    admin_site = UnfoldAdminSite()
+    request = RequestFactory().get("/rand")
+    request.user = AnonymousUser()
+    context = admin_site.each_context(request)
+
+    assert "colors" in context
+    assert "base" in context["colors"]
+
+    assert context["colors"]["base"][50] == "oklch(98.4% .003 247.858)"
+    assert context["colors"]["base"][100] == "oklch(96.8% .007 247.896)"
+    assert context["colors"]["base"][200] == "oklch(92.9% .013 255.508)"
+    assert context["colors"]["base"][300] == "oklch(86.9% .022 252.894)"
+    assert context["colors"]["base"][400] == "oklch(70.4% .04 256.788)"
+    assert context["colors"]["base"][500] == "oklch(55.4% .046 257.417)"
+    assert context["colors"]["base"][600] == "oklch(44.6% .043 257.281)"
+    assert context["colors"]["base"][700] == "oklch(37.2% .044 257.287)"
+    assert context["colors"]["base"][800] == "oklch(27.9% .041 260.031)"
+    assert context["colors"]["base"][900] == "oklch(20.8% .042 265.755)"
+    assert context["colors"]["base"][950] == "oklch(12.9% .042 264.695)"
