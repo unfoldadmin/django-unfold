@@ -1283,3 +1283,22 @@ div.jsoneditor-tree,
 .jedi-btn.jedi-array-move-down:after {
   @apply content-['arrow\_downward'];
 }
+
+/*******************************************************
+ GeoDjango map widget
+ *******************************************************/
+.dj_map_wrapper {
+  @apply flex flex-col gap-2 w-full;
+}
+
+.dj_map_wrapper .dj_map {
+  @apply border border-base-200 h-80 overflow-hidden rounded-default shadow-xs dark:border-base-700;
+}
+
+.dj_map_wrapper .clear_features a {
+  @apply font-medium text-link hover:underline;
+}
+
+.dj_map_wrapper textarea {
+  @apply w-full;
+}
