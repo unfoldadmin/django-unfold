@@ -1284,6 +1284,9 @@ div.jsoneditor-tree,
   @apply content-['arrow\_downward'];
 }
 
+/*******************************************************
+ GeoDjango map widget
+ *******************************************************/
 .dj_map_wrapper {
   @apply flex flex-col gap-2 w-full;
 }
