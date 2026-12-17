@@ -794,7 +794,7 @@ div.djangoql-completion .syntax-help {
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav {
-  @apply border-0 flex flex-row gap-1.5 m-0 -mb-1.5 mt-3 p-0 ml-3 lg:ml-0 lg:ml-59;
+  @apply border-0 flex flex-row gap-1.5 m-0 -mb-1.5 mt-3 p-0 ms-3 lg:ms-0 lg:ms-59;
 }
 
 .ui-tabs.ui-widget .ui-tabs-nav li {
