@@ -1,6 +1,7 @@
 from http import HTTPStatus
 
 from django.urls import reverse
+from example.admin import ProjectDatasetModelAdmin
 from example.models import Project
 
 
@@ -86,3 +87,22 @@ def test_datasets_delete_selected_confirmation(admin_client, project_factory):
 
     assert response.status_code == HTTPStatus.OK
     assert Project.objects.all().count() == 0
+
+
+def test_dataset_selection_totals_use_filtered_results(
+    admin_client, project_factory, monkeypatch
+):
+    monkeypatch.setattr(ProjectDatasetModelAdmin, "list_per_page", 2)
+    for name in ("Selected Alpha", "Selected Beta", "Selected Gamma", "Unmatched"):
+        project_factory(name=name)
+
+    response = admin_client.get(
+        reverse("admin:example_user_change", args=[1]),
+        {"project-q": "Selected", "project-p": 2},
+    )
+
+    assert response.status_code == HTTPStatus.OK
+    content = response.content.decode()
+    assert "0 of 1 selected" in content
+    assert "All 3 selected" in content
+    assert "Select all 3 projects" in content

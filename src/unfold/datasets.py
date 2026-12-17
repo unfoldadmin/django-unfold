@@ -5,6 +5,8 @@ from django.contrib.admin import ModelAdmin
 from django.db.models import Model
 from django.http import HttpRequest
 from django.template.loader import render_to_string
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 
 from unfold.views import DatasetChangeList
 
@@ -37,17 +39,27 @@ class BaseDataset:
         else:
             action_form = None
 
+        cl = self.cl
+        selection_note_all = ngettext(
+            "%(total_count)s selected", "All %(total_count)s selected", cl.result_count
+        )
+
         return render_to_string(
             "unfold/helpers/dataset.html",
             request=self.request,
             context={
                 "dataset": self,
                 "id": self.id,
-                "cl": self.cl,
+                "cl": cl,
                 "tab": self.tab,
                 "opts": self.model._meta,
                 "action_form": action_form,
                 "actions_selection_counter": True,
+                "module_name": self.model_verbose_name,
+                "selection_note": _("0 of %(cnt)s selected")
+                % {"cnt": len(cl.result_list)},
+                "selection_note_all": selection_note_all
+                % {"total_count": cl.result_count},
             },
         )
 
