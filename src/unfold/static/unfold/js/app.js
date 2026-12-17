@@ -334,60 +334,50 @@ function scrollSidebarNav() {
  * Move not visible tab items to dropdown
  *************************************************************/
 function tabNavigation() {
+	const tabs = document.getElementById("tabs-wrapper");
 	const itemsDropdown = document.getElementById("tabs-dropdown");
 	const itemsList = document.getElementById("tabs-items");
-	const widths = [];
 
 	if (!itemsDropdown || !itemsList) {
 		return;
 	}
 
-	handleTabNavigationResize();
+	const dropdown = itemsDropdown.parentElement;
+	const toggle = itemsDropdown.previousElementSibling;
+	const row = itemsList.parentElement;
+	const fits = () =>
+		row.getBoundingClientRect().width <= tabs.getBoundingClientRect().width;
 
-	window.addEventListener("resize", () => {
-		handleTabNavigationResize();
-	});
+	handleTabNavigationResize();
+	new ResizeObserver(handleTabNavigationResize).observe(tabs);
 
 	function handleTabNavigationResize() {
-		const contentWidth = document.getElementById("content").offsetWidth;
-		const tabsWidth = document.getElementById("tabs-wrapper").scrollWidth;
-		const availableWidth =
-			itemsList.parentElement.offsetWidth - itemsList.offsetWidth - 48;
+		const focused = document.activeElement;
 
-		if (tabsWidth > contentWidth) {
-			const lastTabItem = itemsList ? itemsList.lastElementChild : null;
+		while (itemsDropdown.lastElementChild && fits()) {
+			const item = itemsDropdown.lastElementChild;
+			itemsList.appendChild(item);
+			dropdown.classList.toggle("hidden", !itemsDropdown.childElementCount);
 
-			if (lastTabItem) {
-				widths.push(lastTabItem.offsetWidth);
-				itemsList.removeChild(lastTabItem);
-				itemsDropdown.appendChild(lastTabItem);
-
-				// If there is still not enough space, move the last item to the dropdown again
-				if (
-					document.getElementById("content").offsetWidth <
-					document.getElementById("tabs-wrapper").scrollWidth
-				) {
-					handleTabNavigationResize();
-				}
-			}
-		} else if (
-			widths.length > 0 &&
-			widths[widths.length - 1] < availableWidth
-		) {
-			const lastTabItem = itemsDropdown ? itemsDropdown.lastElementChild : null;
-
-			if (lastTabItem) {
-				itemsDropdown.removeChild(lastTabItem);
-				itemsList.appendChild(lastTabItem);
-				widths.pop();
+			if (!fits()) {
+				itemsDropdown.appendChild(item);
+				dropdown.classList.remove("hidden");
+				break;
 			}
 		}
 
-		// Show/hide dropdown based on the number of items in dropdown
-		if (itemsDropdown.childElementCount === 0) {
-			itemsDropdown.parentElement.classList.add("hidden");
-		} else {
-			itemsDropdown.parentElement.classList.remove("hidden");
+		while (itemsList.lastElementChild && !fits()) {
+			itemsDropdown.appendChild(itemsList.lastElementChild);
+			dropdown.classList.remove("hidden");
+		}
+
+		if (tabs.contains(focused) && focused !== document.activeElement) {
+			const fallback = itemsDropdown.childElementCount
+				? toggle
+				: itemsList.lastElementChild;
+			(focused.getClientRects().length ? focused : fallback)?.focus({
+				preventScroll: true,
+			});
 		}
 	}
 }
