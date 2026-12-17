@@ -5,7 +5,7 @@
         {% if group.items %}
             {% has_nav_item_active group.items as has_active %}
 
-            <div class="hidden mb-1.5 has-[ol]:has-[li]:block" {% if group.collapsible %}x-data="{navigationOpen: {% if has_active %}true{% else %}false{% endif %}}"{% endif %} x-data="{groupTitleOpen: false}">
+            <div class="hidden mb-1.5 has-[ol]:has-[li]:block" x-data="{groupTitleOpen: false{% if group.collapsible %}, navigationOpen: {% if has_active %}true{% else %}false{% endif %}{% endif %}}">
                 {% if group.title and not forloop.first %}
                     <h2 class="font-semibold flex flex-row group items-center mb-1.5 py-1 -my-0.5 select-none mx-auto w-[24px]" x-on:mouseenter="groupTitleOpen = true" x-on:mouseleave="groupTitleOpen = false" >
                         <template x-teleport="body">
