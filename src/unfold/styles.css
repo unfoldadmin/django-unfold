@@ -742,10 +742,23 @@ trix-toolbar[id^="trix-toolbar-"] {
  *******************************************************/
 textarea#searchbar {
   @apply font-medium placeholder-base-400 leading-[36px] max-h-[36px] min-h-[36px] whitespace-nowrap !w-full focus:outline-none;
+
+  @variant rtl {
+    anchor-name: --djangoql-search;
+  }
 }
 
 div.djangoql-completion {
   @apply border border-base-200 rounded-default shadow-xs bg-white dark:border-base-700 dark:bg-base-800 -ml-[39px] mt-[6px] w-[384px] z-40;
+
+  @supports (right: anchor(right)) {
+    @variant rtl {
+      position-anchor: --djangoql-search;
+      left: auto !important;
+      right: clamp(0px, anchor(right) - 39px, 100% - 384px);
+      max-width: 100%;
+    }
+  }
 }
 
 div.djangoql-completion ul {
@@ -753,7 +766,7 @@ div.djangoql-completion ul {
 }
 
 div.djangoql-completion li {
-  @apply flex items-center leading-none mx-1 px-3 h-[30px] rounded-default text-sm hover:bg-base-100 hover:text-important hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200;
+  @apply flex items-center leading-none mx-1 px-3 h-[30px] rounded-default text-sm hover:bg-base-100 hover:text-important hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 rtl:block rtl:py-0 rtl:leading-[30px];
 }
 
 div.djangoql-completion li.active {
@@ -761,7 +774,7 @@ div.djangoql-completion li.active {
 }
 
 div.djangoql-completion li i {
-  @apply ml-auto text-sm text-default;
+  @apply ml-auto text-sm text-default rtl:float-end;
 }
 
 div.djangoql-completion .syntax-help {
@@ -770,7 +783,7 @@ div.djangoql-completion .syntax-help {
 
 .djangoql-toggle {
   @apply appearance-none bg-white block border border-base-300 cursor-pointer h-4 min-w-4 relative rounded-[4px] shadow-xs w-4 hover:border-base-400 dark:bg-base-700 dark:border-base-500 dark:checked:after:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primary-500 after:absolute after:content-['check\_small'] after:flex! after:h-4 after:items-center after:justify-center after:leading-none after:material-symbols-outlined after:-ml-px after:-mt-px after:text-white after:transition-all after:w-4 dark:after:text-base-700 checked:bg-primary-600 dark:checked:bg-primary-600 checked:border-primary-600 dark:checked:border-primary-600 checked:transition-all checked:hover:border-primary-600;
-  @apply relative -ml-4.5;
+  @apply relative -ml-4.5 rtl:ml-[10px] rtl:-mr-4.5!;
 }
 
 /*******************************************************
