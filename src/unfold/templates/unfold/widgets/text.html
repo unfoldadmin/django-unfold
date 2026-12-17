@@ -1,6 +1,6 @@
-<div class="max-w-2xl relative w-full">
+<div class="max-w-2xl relative w-full {% if widget.prefix %}rtl:[&>input]:pr-(--prefix-padding){% elif widget.prefix_icon %}rtl:[&>input]:pr-9{% elif widget.suffix_icon %}rtl:[&>input]:pr-3{% endif %} {% if widget.suffix %}rtl:[&>input]:pl-(--suffix-padding){% elif widget.suffix_icon %}rtl:[&>input]:pl-9{% elif widget.prefix_icon %}rtl:[&>input]:pl-3{% endif %}">
     {% if widget.prefix %}
-        <span class="absolute left-3 top-0 bottom-0 flex items-center justify-center rtl:left-auto rtl:right-3">
+        <span class="absolute left-3 top-0 bottom-0 flex items-center justify-center rtl:left-auto rtl:right-3" x-resize="$el.parentElement.style.setProperty('--prefix-padding', ($width + 20) + 'px')">
             {{ widget.prefix }}
         </span>
     {% endif %}
@@ -14,7 +14,7 @@
     {% include "django/forms/widgets/input.html" %}
 
     {% if widget.suffix %}
-        <span class="absolute right-3 top-0 bottom-0 flex items-center justify-center rtl:right-auto rtl:left-3">
+        <span class="absolute right-3 top-0 bottom-0 flex items-center justify-center rtl:right-auto rtl:left-3" x-resize="$el.parentElement.style.setProperty('--suffix-padding', ($width + 20) + 'px')">
             {{ widget.suffix }}
         </span>
     {% endif %}
