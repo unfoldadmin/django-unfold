@@ -27,6 +27,7 @@ CONFIG_DEFAULTS = {
     "SITE_SYMBOL": None,
     "SITE_LOGO": None,
     "SITE_FAVICONS": [],
+    "THEME": None,
     "THEME_ACCENT": None,
     "THEME_BASE": None,
     "SHOW_HISTORY": True,
