@@ -439,14 +439,12 @@ function searchCommand() {
 		commandHistory: JSON.parse(localStorage.getItem("commandHistory") || "[]"),
 		handleOpen() {
 			this.openCommandResults = !this.openCommandResults;
+			this.resetSearch();
 
 			if (this.openCommandResults) {
 				Alpine.nextTick(() => {
 					this.$refs.searchInputCommand.focus();
 				});
-
-				this.items = document.querySelectorAll("#command-history li");
-				this.totalItems = this.items.length;
 			}
 		},
 		handleShortcut(event) {
@@ -464,61 +462,45 @@ function searchCommand() {
 		handleClear() {
 			if (this.$refs.searchInputCommand.value === "") {
 				this.openCommandResults = false;
-				this.el.innerHTML = "";
-				this.searchTerm = "";
-				this.items = undefined;
-				this.totalItems = 0;
-				this.currentIndex = 0;
-			} else {
-				this.$refs.searchInputCommand.value = "";
 			}
+
+			this.resetSearch();
 		},
 		handleOutsideClick() {
-			this.$refs.searchInputCommand.value = "";
-			this.searchTerm = "";
 			this.openCommandResults = false;
-			this.items = undefined;
-			this.totalItems = 0;
+			this.resetSearch();
+		},
+		resetSearch() {
+			this.$refs.searchInputCommand.value = "";
+			this.el.textContent = "";
+			this.$root.querySelector("#command-results-note").textContent = "";
+			this.hasResponse = false;
+			this.searchTerm = "";
+			this.items = this.$root.querySelectorAll("#command-history li");
+			this.totalItems = this.items.length;
 			this.currentIndex = 0;
 		},
+		handleBeforeSwap(event) {
+			const term = new URL(event.detail.ctx.request.action, location.href)
+				.searchParams.get("s");
+
+			if (
+				!this.openCommandResults ||
+				!term ||
+				term !== this.$refs.searchInputCommand.value
+			) {
+				event.preventDefault();
+			}
+		},
 		handleContentLoaded(event) {
-
-			if (event.target.id !== "search-input-command") {
-				return;
-			}
-
-			this.hasResponse = event.detail.ctx.text.length > 0;
-
-			const commandResultsList = document.getElementById(
-				"command-results-list",
-			);
-
-			if (commandResultsList) {
-				this.items = commandResultsList.querySelectorAll("li");
-				this.totalItems = this.items.length;
-			} else {
-				this.items = undefined;
-				this.totalItems = 0;
-			}
-
-			if (event.target.id === "command-results") {
+			if (event.target === this.$refs.searchInputCommand) {
 				this.currentIndex = 0;
-
-				if (this.items) {
-					this.totalItems = this.items.length;
-				} else {
-					this.totalItems = 0;
-				}
+				this.hasResponse = true;
+				this.searchTerm = this.$refs.searchInputCommand.value;
 			}
 
-			if (!this.hasResponse && this.commandHistory.length > 0) {
-				this.currentIndex = 0;
-				this.items = document.querySelectorAll("#command-history li");
-				this.totalItems = this.items.length;
-				document.getElementById("command-results-note").innerHTML = "";
-			}
-
-			this.searchTerm = this.$refs.searchInputCommand.value;
+			this.items = this.el.querySelectorAll("#command-results-list li");
+			this.totalItems = this.items.length;
 		},
 		scrollToActiveItem() {
 			const item = this.items[this.currentIndex - 1];
@@ -548,6 +530,11 @@ function searchCommand() {
 			}
 
 			const link = this.items[this.currentIndex - 1].querySelector("a");
+
+			if (!link) {
+				return;
+			}
+
 			const data = {
 				title: link.dataset.title,
 				description: link.dataset.description,
