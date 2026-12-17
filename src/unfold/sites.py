@@ -16,6 +16,7 @@ from django.utils.encoding import force_bytes
 from django.utils.functional import lazy
 from django.utils.module_loading import import_string
 
+from unfold.colors import COLORS
 from unfold.dataclasses import DropdownItem, Favicon, SearchResult
 from unfold.settings import get_config
 from unfold.utils import convert_color
@@ -72,7 +73,7 @@ class UnfoldAdminSite(AdminSite):
             "show_back_button": self._get_config("SHOW_BACK_BUTTON", request),
             "theme": self._get_config("THEME", request),
             "border_radius": self._get_config("BORDER_RADIUS", request),
-            "colors": self._get_colors("COLORS", request),
+            "colors": self._get_colors(request),
             "environment": self._get_config("ENVIRONMENT", request),
             "environment_title_prefix": self._get_config(
                 "ENVIRONMENT_TITLE_PREFIX", request
@@ -538,8 +539,8 @@ class UnfoldAdminSite(AdminSite):
 
         return images
 
-    def _get_colors(self, key: str, *args: Any) -> dict[str, dict[str, str]]:
-        colors = self._get_config(key, *args)
+    def _get_colors(self, *args: Any) -> dict[str, dict[str, str]]:
+        colors = self._get_config("COLORS", *args)
 
         for name, weights in colors.items():
             color_weights = self._get_value(weights, *args)
@@ -547,6 +548,18 @@ class UnfoldAdminSite(AdminSite):
 
             for weight, value in color_weights.items():
                 colors[name][weight] = convert_color(value)
+
+        if accent_name := self._get_config("THEME_ACCENT"):
+            for color in COLORS:
+                if str(color["name"]).lower() == str(accent_name).lower():
+                    colors["primary"] = color["colors"]
+                    break
+
+        if base_name := self._get_config("THEME_BASE"):
+            for color in COLORS:
+                if str(color["name"]).lower() == str(base_name).lower():
+                    colors["base"] = color["colors"]
+                    break
 
         return colors
 
