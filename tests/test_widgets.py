@@ -160,16 +160,16 @@ def test_widgets_boolean_check_test(widget_class):
 def test_widgets_prefix_suffix_text():
     widget = UnfoldAdminTextInputWidget(
         attrs={
-            "prefix": "pre",
+            "prefix": "prefix",
             "prefix_icon": "dashboard",
-            "suffix": "suf",
+            "suffix": "suffix",
             "suffix_icon": "search",
         }
     )
     rendered = widget.render("test_field", "test value")
-    assert "prefix" in rendered
+    assert "pre" in rendered
     assert "prefix_icon" not in rendered
-    assert "suffix" in rendered
+    assert "suf" in rendered
     assert "suffix_icon" not in rendered
     assert "material-symbols-outlined" not in rendered
 
