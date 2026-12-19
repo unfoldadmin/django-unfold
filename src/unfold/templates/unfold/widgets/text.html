@@ -1,12 +1,10 @@
 <div class="max-w-2xl relative w-full">
     {% if widget.prefix %}
-        <span class="absolute left-3 top-0 bottom-0 flex items-center justify-center rtl:left-auto rtl:right-3">
-            {{ widget.prefix }}
+        <span class="absolute left-3 top-0 bottom-0 flex items-center justify-center font-medium text-subtle rtl:left-auto rtl:right-3">
+            {{ widget.prefix|slice:":3" }}
         </span>
-    {% endif %}
-
-    {% if widget.prefix_icon %}
-        <span class="material-symbols-outlined absolute left-3 top-0 bottom-0 flex items-center justify-center text-base-400 dark:text-base-500 rtl:left-auto rtl:right-3">
+    {% elif widget.prefix_icon %}
+        <span class="material-symbols-outlined absolute left-3 top-0 bottom-0 flex items-center justify-center text-subtle rtl:left-auto rtl:right-3">
             {{ widget.prefix_icon }}
         </span>
     {% endif %}
@@ -14,13 +12,11 @@
     {% include "django/forms/widgets/input.html" %}
 
     {% if widget.suffix %}
-        <span class="absolute right-3 top-0 bottom-0 flex items-center justify-center rtl:right-auto rtl:left-3">
-            {{ widget.suffix }}
+        <span class="absolute right-3 top-0 bottom-0 flex font-medium items-center justify-center text-subtle rtl:right-auto rtl:left-3">
+            {{ widget.suffix|slice:":3" }}
         </span>
-    {% endif %}
-
-    {% if widget.suffix_icon %}
-        <span class="material-symbols-outlined absolute right-3 top-0 bottom-0 flex items-center justify-center text-base-400 dark:text-base-500 rtl:right-auto rtl:left-3">
+    {% elif widget.suffix_icon %}
+        <span class="material-symbols-outlined absolute right-3 top-0 bottom-0 flex items-center justify-center text-subtle rtl:right-auto rtl:left-3">
             {{ widget.suffix_icon }}
         </span>
     {% endif %}

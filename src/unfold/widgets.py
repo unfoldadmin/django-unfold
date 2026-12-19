@@ -298,6 +298,7 @@ class UnfoldPrefixSuffixMixin(Input):
 
         if "prefix" in self.attrs:
             widget["prefix"] = self.attrs["prefix"]
+            self.attrs["class"] = " ".join([self.attrs["class"], "pl-9"])
             del self.attrs["prefix"]
 
         if "prefix_icon" in self.attrs:
@@ -307,6 +308,7 @@ class UnfoldPrefixSuffixMixin(Input):
 
         if "suffix" in self.attrs:
             widget["suffix"] = self.attrs["suffix"]
+            self.attrs["class"] = " ".join([self.attrs["class"], "pr-9"])
             del self.attrs["suffix"]
 
         if "suffix_icon" in self.attrs:
