@@ -1,6 +1,225 @@
 # CHANGELOG
 
 
+## v0.113.0 (2026-12-21)
+
+### Bug Fixes
+
+- Array widget spacing in rtl ([#2469](https://github.com/unfoldadmin/django-unfold/pull/2469),
+  [`86a8c48`](https://github.com/unfoldadmin/django-unfold/commit/86a8c481a65b58cebf64a6b0c035c5bb7e00873a))
+
+- Blockquote border in rtl ([#2471](https://github.com/unfoldadmin/django-unfold/pull/2471),
+  [`8c87a92`](https://github.com/unfoldadmin/django-unfold/commit/8c87a92300d4d9b4bef25f207eeae153653586ce))
+
+- Button icon spacing in rtl ([#2482](https://github.com/unfoldadmin/django-unfold/pull/2482),
+  [`2ec0ae5`](https://github.com/unfoldadmin/django-unfold/commit/2ec0ae5274b4be71ca10462ea66169fc51259010))
+
+- Card layout in rtl ([#2486](https://github.com/unfoldadmin/django-unfold/pull/2486),
+  [`9f0c61a`](https://github.com/unfoldadmin/django-unfold/commit/9f0c61a2543915f13306ee8e1fd967f22818e513))
+
+- Chart legend and tooltip text in rtl
+  ([#2489](https://github.com/unfoldadmin/django-unfold/pull/2489),
+  [`b4d52f2`](https://github.com/unfoldadmin/django-unfold/commit/b4d52f2858d8560fa8d4cec08181e9f001ce53cd))
+
+- Cohort table layout in rtl ([#2494](https://github.com/unfoldadmin/django-unfold/pull/2494),
+  [`6202194`](https://github.com/unfoldadmin/django-unfold/commit/6202194242ff3725e2b167a2392c2fb883b6e126))
+
+- Command history controls in rtl ([#2523](https://github.com/unfoldadmin/django-unfold/pull/2523),
+  [`54c824a`](https://github.com/unfoldadmin/django-unfold/commit/54c824a3caa5bf60a1a5d0655042ddca97252e9a))
+
+- Command result count in rtl ([#2524](https://github.com/unfoldadmin/django-unfold/pull/2524),
+  [`3e7a2cb`](https://github.com/unfoldadmin/django-unfold/commit/3e7a2cb630038804997e70745acd1b6f3818050d))
+
+- Command search results in rtl ([#2522](https://github.com/unfoldadmin/django-unfold/pull/2522),
+  [`4c88890`](https://github.com/unfoldadmin/django-unfold/commit/4c88890cc2724521cd18475456e720e70cec9363))
+
+- Constance settings layout in rtl ([#2519](https://github.com/unfoldadmin/django-unfold/pull/2519),
+  [`957b81b`](https://github.com/unfoldadmin/django-unfold/commit/957b81b11eb017eb685bee041ac184dfecd3915f))
+
+- Crispy formset layout in rtl ([#2521](https://github.com/unfoldadmin/django-unfold/pull/2521),
+  [`8a2c9bd`](https://github.com/unfoldadmin/django-unfold/commit/8a2c9bd0b1cee14ccd6d240de0649c9afee64a91))
+
+- Dashboard model rows in rtl ([#2495](https://github.com/unfoldadmin/django-unfold/pull/2495),
+  [`203ddb8`](https://github.com/unfoldadmin/django-unfold/commit/203ddb82ac5b51daacf010f7418088cc29db768b))
+
+- Dashboard table layout in rtl ([#2488](https://github.com/unfoldadmin/django-unfold/pull/2488),
+  [`ccb9ba6`](https://github.com/unfoldadmin/django-unfold/commit/ccb9ba6ea07278001ba02d230a3eeea4b02ee8a6))
+
+- Dataset action spacing in rtl ([#2508](https://github.com/unfoldadmin/django-unfold/pull/2508),
+  [`b096898`](https://github.com/unfoldadmin/django-unfold/commit/b0968982aedb499e3d71fd056f510697e056da86))
+
+- Default dashboard link click area
+  ([#2500](https://github.com/unfoldadmin/django-unfold/pull/2500),
+  [`928155e`](https://github.com/unfoldadmin/django-unfold/commit/928155e1f540efdbcd3e79709b392c4976887e36))
+
+- Delete confirmation buttons in rtl
+  ([#2507](https://github.com/unfoldadmin/django-unfold/pull/2507),
+  [`4db9688`](https://github.com/unfoldadmin/django-unfold/commit/4db96881dd981c4bbbb76c988b7e0b1017e4f95e))
+
+- Disable user select on theme switch dropdown
+  ([#2530](https://github.com/unfoldadmin/django-unfold/pull/2530),
+  [`1606c65`](https://github.com/unfoldadmin/django-unfold/commit/1606c6533c224f0d2564175b3da87db32fa7c811))
+
+- Djangoql search controls in rtl ([#2534](https://github.com/unfoldadmin/django-unfold/pull/2534),
+  [`3babd66`](https://github.com/unfoldadmin/django-unfold/commit/3babd66cca527fa3f92377dc1d70303c99f20a2e))
+
+- External link arrow in rtl ([#2484](https://github.com/unfoldadmin/django-unfold/pull/2484),
+  [`8edd880`](https://github.com/unfoldadmin/django-unfold/commit/8edd880a1acde9219cd67b4193cdf49b798d0847))
+
+- Geodjango map widget height ([#2527](https://github.com/unfoldadmin/django-unfold/pull/2527),
+  [`c46a300`](https://github.com/unfoldadmin/django-unfold/commit/c46a300b790ab433369b92b08d082a43d207ed5b))
+
+- Guardian permission tables in rtl
+  ([#2518](https://github.com/unfoldadmin/django-unfold/pull/2518),
+  [`a3c5819`](https://github.com/unfoldadmin/django-unfold/commit/a3c581936f807eae6d7239627cfb216d521b0b94))
+
+- Hijack notification spacing in rtl
+  ([#2520](https://github.com/unfoldadmin/django-unfold/pull/2520),
+  [`b471d28`](https://github.com/unfoldadmin/django-unfold/commit/b471d28fa376808234f1911deb3c5e9a46afc86b))
+
+- Import error details in rtl ([#2517](https://github.com/unfoldadmin/django-unfold/pull/2517),
+  [`d69199f`](https://github.com/unfoldadmin/django-unfold/commit/d69199f8384c76bb8062ca4181a5b14a94eea4d3))
+
+- Import preview layout in rtl ([#2515](https://github.com/unfoldadmin/django-unfold/pull/2515),
+  [`2efd997`](https://github.com/unfoldadmin/django-unfold/commit/2efd9976b8e1bbb431d919d9d6089fb3ac5ac5d6))
+
+- Import validation table in rtl ([#2516](https://github.com/unfoldadmin/django-unfold/pull/2516),
+  [`179c49b`](https://github.com/unfoldadmin/django-unfold/commit/179c49b5c68f0fee01715e7f4c0569ff78e95816))
+
+- Json editor modal close in rtl ([#2478](https://github.com/unfoldadmin/django-unfold/pull/2478),
+  [`7b618f0`](https://github.com/unfoldadmin/django-unfold/commit/7b618f078b55d9d8f6535f674b24eec0af4c33a7))
+
+- Json editor search spacing in rtl
+  ([#2477](https://github.com/unfoldadmin/django-unfold/pull/2477),
+  [`fac43d2`](https://github.com/unfoldadmin/django-unfold/commit/fac43d2b51767634043e656693cea719331d305f))
+
+- Json editor submenu overlap in rtl
+  ([#2476](https://github.com/unfoldadmin/django-unfold/pull/2476),
+  [`ba58e8a`](https://github.com/unfoldadmin/django-unfold/commit/ba58e8a746986443cc5c42032f660199e4e675c0))
+
+- Label icon spacing in rtl ([#2483](https://github.com/unfoldadmin/django-unfold/pull/2483),
+  [`96fc577`](https://github.com/unfoldadmin/django-unfold/commit/96fc57761af65555d8b33a6b6feb1381105ca0f2))
+
+- Location coordinate order in rtl ([#2479](https://github.com/unfoldadmin/django-unfold/pull/2479),
+  [`f4df720`](https://github.com/unfoldadmin/django-unfold/commit/f4df7202ea213e7c465add76d4b9a78b82e4d38f))
+
+- Login button arrows in rtl ([#2505](https://github.com/unfoldadmin/django-unfold/pull/2505),
+  [`b3e4937`](https://github.com/unfoldadmin/django-unfold/commit/b3e49379caf50238956ebdabab72a45b35e73e15))
+
+- Login theme menu in rtl ([#2504](https://github.com/unfoldadmin/django-unfold/pull/2504),
+  [`9429444`](https://github.com/unfoldadmin/django-unfold/commit/942944431b0e7ce58ad9086b6407e1d19a8745e1))
+
+- Missing theme setting ([#2532](https://github.com/unfoldadmin/django-unfold/pull/2532),
+  [`d302538`](https://github.com/unfoldadmin/django-unfold/commit/d30253898db775806b0b9968107171954e99ac6a))
+
+- Mobile sidebar close button in rtl
+  ([#2525](https://github.com/unfoldadmin/django-unfold/pull/2525),
+  [`b6739a8`](https://github.com/unfoldadmin/django-unfold/commit/b6739a8b9af322ffd90dc2da00372de68a688ad8))
+
+- Modal overlay spacing in rtl ([#2509](https://github.com/unfoldadmin/django-unfold/pull/2509),
+  [`6915e88`](https://github.com/unfoldadmin/django-unfold/commit/6915e884b34d27289156cc1090b9b73bf657942e))
+
+- Multiple select2 field in rtl ([#2467](https://github.com/unfoldadmin/django-unfold/pull/2467),
+  [`af6b4a8`](https://github.com/unfoldadmin/django-unfold/commit/af6b4a84058933eec8bf0d6c935452c7d4a00c6d))
+
+- Navigation item spacing in rtl ([#2485](https://github.com/unfoldadmin/django-unfold/pull/2485),
+  [`2b2cda4`](https://github.com/unfoldadmin/django-unfold/commit/2b2cda477dca275e0c780b59b6d360bad56ce49b))
+
+- Object history layout in rtl ([#2506](https://github.com/unfoldadmin/django-unfold/pull/2506),
+  [`3c8aec6`](https://github.com/unfoldadmin/django-unfold/commit/3c8aec682d6b066f37b80ea572705376bbee6cdd))
+
+- Password reveal spacing in rtl ([#2536](https://github.com/unfoldadmin/django-unfold/pull/2536),
+  [`af465e7`](https://github.com/unfoldadmin/django-unfold/commit/af465e72539a79558d43f0ddee6e324a2e7ff60e))
+
+- Progress bar layout in rtl ([#2487](https://github.com/unfoldadmin/django-unfold/pull/2487),
+  [`6b72d0a`](https://github.com/unfoldadmin/django-unfold/commit/6b72d0a9913dbae8b60904da2acabf130cd0b5c4))
+
+- Rail carets ([#2548](https://github.com/unfoldadmin/django-unfold/pull/2548),
+  [`78d737c`](https://github.com/unfoldadmin/django-unfold/commit/78d737cd9ea13f4d0dc8506a89e79e71f8a54c7e))
+
+- Recent actions timeline in rtl ([#2496](https://github.com/unfoldadmin/django-unfold/pull/2496),
+  [`cab49b9`](https://github.com/unfoldadmin/django-unfold/commit/cab49b95a259650a502f50968adc0bad2f316182))
+
+- Return to site arrow in rtl ([#2503](https://github.com/unfoldadmin/django-unfold/pull/2503),
+  [`46fd984`](https://github.com/unfoldadmin/django-unfold/commit/46fd9845fc91772f0db95d387c422e1df0fd1bf3))
+
+- Reversion compare layout in rtl ([#2514](https://github.com/unfoldadmin/django-unfold/pull/2514),
+  [`9647f30`](https://github.com/unfoldadmin/django-unfold/commit/9647f308ea749c61058d0b6ab9437ad01f6d093f))
+
+- Reversion history table in rtl ([#2512](https://github.com/unfoldadmin/django-unfold/pull/2512),
+  [`90d271a`](https://github.com/unfoldadmin/django-unfold/commit/90d271ac6803947484401c13833b9333cf2b5b7b))
+
+- Reversion recovery list in rtl ([#2513](https://github.com/unfoldadmin/django-unfold/pull/2513),
+  [`abf13bd`](https://github.com/unfoldadmin/django-unfold/commit/abf13bdbbdb7da369e3ef76e8b5eca561c0f6fe3))
+
+- Rich text toolbar in rtl ([#2470](https://github.com/unfoldadmin/django-unfold/pull/2470),
+  [`5ce6c7a`](https://github.com/unfoldadmin/django-unfold/commit/5ce6c7ab38442a322f633cdfac287dba95966bfa))
+
+- Select2 dropdown in rtl ([#2468](https://github.com/unfoldadmin/django-unfold/pull/2468),
+  [`8b61041`](https://github.com/unfoldadmin/django-unfold/commit/8b610411ce274c82a437a627900a43cc2933d0e1))
+
+- Sidebar dropdown hover spacing ([#2501](https://github.com/unfoldadmin/django-unfold/pull/2501),
+  [`af12ce8`](https://github.com/unfoldadmin/django-unfold/commit/af12ce8996a71850b8ba7acc24af794f95480605))
+
+- Sidebar dropdowns areas hover ([#2547](https://github.com/unfoldadmin/django-unfold/pull/2547),
+  [`7f784a7`](https://github.com/unfoldadmin/django-unfold/commit/7f784a7028944ef9a4161f75b0bcac8a17811109))
+
+- Sidebar toggle window size ([#2465](https://github.com/unfoldadmin/django-unfold/pull/2465),
+  [`5ca3803`](https://github.com/unfoldadmin/django-unfold/commit/5ca3803c39ed3c78a9f524e70a697548737197eb))
+
+- Simple history close button in rtl
+  ([#2511](https://github.com/unfoldadmin/django-unfold/pull/2511),
+  [`a7a035a`](https://github.com/unfoldadmin/django-unfold/commit/a7a035ae0c6ac50badabbd755afa0711823d9607))
+
+- Simple history table in rtl ([#2510](https://github.com/unfoldadmin/django-unfold/pull/2510),
+  [`d64d007`](https://github.com/unfoldadmin/django-unfold/commit/d64d00736c3564f7288ba784177ad7e9aeaa3a55))
+
+- Single select2 field in rtl ([#2466](https://github.com/unfoldadmin/django-unfold/pull/2466),
+  [`6953409`](https://github.com/unfoldadmin/django-unfold/commit/6953409661ad3e27c82458e75a62230ba5c563b3))
+
+- Site icon border ([#2550](https://github.com/unfoldadmin/django-unfold/pull/2550),
+  [`d010445`](https://github.com/unfoldadmin/django-unfold/commit/d01044532cf18948d36efe8a49ec92e4a83415ae))
+
+- Text input icons in rtl ([#2528](https://github.com/unfoldadmin/django-unfold/pull/2528),
+  [`58042a3`](https://github.com/unfoldadmin/django-unfold/commit/58042a313a4da8ec7052420deee3a690f50ed784))
+
+- Text input prefix/suffix details ([#2549](https://github.com/unfoldadmin/django-unfold/pull/2549),
+  [`31d94c9`](https://github.com/unfoldadmin/django-unfold/commit/31d94c9fa258434c347ff6db024680d7c19bc03b))
+
+- Translation tab spacing in rtl ([#2535](https://github.com/unfoldadmin/django-unfold/pull/2535),
+  [`afd38b5`](https://github.com/unfoldadmin/django-unfold/commit/afd38b5244856fb01066befd5a511e677d27197f))
+
+- Translation tabs border color ([#2529](https://github.com/unfoldadmin/django-unfold/pull/2529),
+  [`388ca9f`](https://github.com/unfoldadmin/django-unfold/commit/388ca9f4c9469cd93a650c4d4aacffdffc3fb6fa))
+
+- Translations formatting ([#2472](https://github.com/unfoldadmin/django-unfold/pull/2472),
+  [`4bcc0cb`](https://github.com/unfoldadmin/django-unfold/commit/4bcc0cb0c76431009a56dd5b307dddb7a4e8ddee))
+
+- Wrap history pagination on small screens
+  ([#2540](https://github.com/unfoldadmin/django-unfold/pull/2540),
+  [`6b85ef5`](https://github.com/unfoldadmin/django-unfold/commit/6b85ef5f474a2f613fc19e2f240db4463fc8ef5c))
+
+### Features
+
+- Add py.typed ([#2498](https://github.com/unfoldadmin/django-unfold/pull/2498),
+  [`dd3f27e`](https://github.com/unfoldadmin/django-unfold/commit/dd3f27ec2e77932f47d4f30864afa48bf406ceaa))
+
+- Always dark sidebar setting ([#2464](https://github.com/unfoldadmin/django-unfold/pull/2464),
+  [`2b78c71`](https://github.com/unfoldadmin/django-unfold/commit/2b78c71bbbc1d8c89cd8fdf7df83e8029bdb7a8e))
+
+- Color themes ([#2531](https://github.com/unfoldadmin/django-unfold/pull/2531),
+  [`fa661c9`](https://github.com/unfoldadmin/django-unfold/commit/fa661c929bb4bcc3c5c2368011eff38be746c151))
+
+- Czech translation ([#2480](https://github.com/unfoldadmin/django-unfold/pull/2480),
+  [`5fa9845`](https://github.com/unfoldadmin/django-unfold/commit/5fa984581ba5da61b10aff096741703ee4ccf8a0))
+
+- German translation ([#2475](https://github.com/unfoldadmin/django-unfold/pull/2475),
+  [`bac6865`](https://github.com/unfoldadmin/django-unfold/commit/bac6865efbe2eb75bbea2fc4ced113557ca14022))
+
+- Slovak translation ([#2473](https://github.com/unfoldadmin/django-unfold/pull/2473),
+  [`b98691e`](https://github.com/unfoldadmin/django-unfold/commit/b98691ec806bb611614c939a3d8a1caee422486d))
+
+
 ## v0.112.0 (2026-12-07)
 
 ### Bug Fixes
