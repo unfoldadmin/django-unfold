@@ -1,0 +1,40 @@
+{% extends "unfold/layouts/base.html" %}
+
+{% load crispy_forms_tags i18n unfold %}
+
+{% block content %}
+    {% capture as footer silent %}
+        <div class="flex w-full gap-2">
+            {% if wizard.steps.prev %}
+                {% component "unfold/components/button.html" with type="submit" submit=1 name="wizard_goto_step" value=wizard.steps.first class="capitalize" variant="default" icon="keyboard_double_arrow_left" %}
+                    {% trans "first step" %}
+                {% endcomponent %}
+
+                {% component "unfold/components/button.html" with type="submit" submit=1 name="wizard_goto_step" value=wizard.steps.prev class="capitalize" variant="default" icon="chevron_backward" %}
+                    {% trans "prev step" %}
+                {% endcomponent %}
+            {% endif %}
+
+            {% component "unfold/components/button.html" with submit="1" class="capitalize ml-auto" %}
+                {% trans "submit" %}
+            {% endcomponent %}
+        </div>
+    {% endcapture %}
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {{ wizard.form.media }}
+        {{ wizard.management_form }}
+
+        {% include "formtools/wizard/wizard_stepper.html" %}
+
+        {% component "unfold/components/card.html" with title=wizard.form.title footer=footer %}
+            {% if wizard.form.forms %}
+                {% crispy wizard.form "unfold_crispy" %}
+            {% else %}
+                {% crispy form "unfold_crispy" %}
+            {% endif %}
+        {% endcomponent %}
+    </form>
+{% endblock %}

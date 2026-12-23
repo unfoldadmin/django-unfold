@@ -1,0 +1,33 @@
+{% if stepper %}
+    <div class="flex flex-col gap-4 mb-8 lg:flex-row lg:items-center">
+        {% for step in stepper %}
+            {% if step.title %}
+                <{% if wizard.steps.current|add:0 >= forloop.counter %}button type="submit" name="wizard_goto_step" value="{{ forloop.counter0 }}" {% else %}span{% endif %} class="flex flex-row gap-4 items-center text-left">
+                <span class="flex font-semibold items-center justify-center rounded-full h-[38px] w-[38px] dark:border-base-800 {% if wizard.steps.current|add:0 >= forloop.counter %}bg-primary-600 text-white{% else %}border border-base-200 text-important dark:border-base-800{% endif %}">
+                    {% if wizard.steps.current|add:0 >= forloop.counter %}
+                        <span class="material-symbols-outlined">check</span>
+                    {% else %}
+                        {{ forloop.counter }}
+                    {% endif %}
+                </span>
+
+                <span>
+                    <strong class="font-semibold text-important">
+                        {{ step.title }}
+                    </strong>
+
+                    {% if step.description %}
+                        <p class="text-subtle">
+                            {{ step.description }}
+                        </p>
+                    {% endif %}
+                </span>
+                </{% if wizard.steps.current|add:0 >= forloop.counter %}button{% else %}span{% endif %}>
+
+            {% if not forloop.last %}
+                <span class="block border-b border-dashed border-base-300 h-0 grow dark:border-base-700"></span>
+            {% endif %}
+        {% endif %}
+{% endfor %}
+</div>
+{% endif %}

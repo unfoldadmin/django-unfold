@@ -46,6 +46,7 @@ urls.Repository = "https://github.com/unfoldadmin/django-unfold"
 dev = [
   "django-constance~=4.5.0",
   "django-crispy-forms~=2.7.0",
+  "django-formtools~=2.7",
   "django-guardian~=3.5.3",
   "django-hijack~=3.7.8",
   "django-import-export~=4.4.7",
