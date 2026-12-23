@@ -274,6 +274,32 @@ def test_actions_row(client, admin_user):
 
 
 @pytest.mark.django_db
+def test_actions_row_dropdown_shared_by_rows(client, admin_user, settings):
+    settings.USE_THOUSAND_SEPARATOR = True
+    users = [admin_user, User.objects.create_user(username="other", pk=1234567)]
+
+    client.force_login(admin_user)
+    response = client.get(reverse_lazy("admin:example_actionuser_changelist"))
+    content = response.content.decode()
+
+    assert content.count('x-data="rowActions()"') == 1
+    assert content.count('x-show="rowActionsOpen"') == 1
+    assert content.count("/__object_id__/changelist_row_action/") == 1
+
+    for user in users:
+        assert content.count(f'data-object-id="{user.pk}"') == 1
+
+
+@pytest.mark.django_db
+def test_actions_row_dropdown_not_rendered_without_actions(client, admin_user):
+    client.force_login(admin_user)
+    response = client.get(reverse_lazy("admin:example_user_changelist"))
+
+    assert response.status_code == HTTPStatus.OK
+    assert "rowActions" not in response.content.decode()
+
+
+@pytest.mark.django_db
 def test_actions_row_variant(client, admin_user):
     client.force_login(admin_user)
     response = client.get(reverse_lazy("admin:example_actionuser_changelist"))

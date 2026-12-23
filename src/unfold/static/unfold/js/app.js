@@ -393,6 +393,27 @@ function tabNavigation() {
 }
 
 /*************************************************************
+ * Changelist row actions, one menu shared by all rows
+ *************************************************************/
+function rowActions() {
+	return {
+		rowActionsOpen: false,
+		rowActionsTrigger: null,
+		toggleRowActions(trigger) {
+			this.rowActionsOpen =
+				this.rowActionsTrigger !== trigger || !this.rowActionsOpen;
+			this.rowActionsTrigger = trigger;
+		},
+		getRowActionUrl(url) {
+			return url.replace(
+				"__object_id__",
+				this.rowActionsTrigger?.dataset.objectId,
+			);
+		},
+	};
+}
+
+/*************************************************************
  * Alpine.sort.js callback after sorting
  *************************************************************/
 function sortRecords(e) {

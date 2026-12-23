@@ -1,0 +1,30 @@
+{% load unfold %}
+
+{# Rendered once per table. Links contain `__object_id__` which is replaced by the ID of the row the menu was opened from. #}
+<template x-teleport="body">
+    <nav x-anchor.bottom-end.offset.4="rowActionsTrigger" class="bg-white border border-base-200 flex flex-col py-1 rounded-default shadow-lg text-sm top-7 z-50 w-48 dark:bg-base-800 dark:border-base-700" x-cloak x-show="rowActionsOpen" x-transition x-on:click.outside="if (!rowActionsTrigger.contains($event.target)) rowActionsOpen = false">
+        {% for action in actions %}
+            {% if action.display_in_dropdown %}
+                {% url action.raw_path "__object_id__" as action_url %}
+                <a x-bind:href="getRowActionUrl('{{ action_url|escapejs }}')"
+                   {% if action.dialog %}
+                       x-bind:hx-get="getRowActionUrl('{{ action_url|escapejs }}')"
+                       hx-target="#modal-content"
+                       hx-select="#dialog"
+                       x-on:htmx:after:request="openModal = true"
+                   {% endif %}
+                   class="flex items-center gap-2 mx-1 px-3 py-2 max-h-[30px] rounded-default hover:bg-base-100 dark:hover:bg-base-700 dark:hover:text-base-200"{% for attr_name, attr_value in action.attrs.items %} {{ attr_name }}="{{ attr_value }}"{% endfor %}>
+                    {% if action.icon %}
+                        <span class="material-symbols-outlined">
+                            {{ action.icon }}
+                        </span>
+                    {% endif %}
+
+                    <span class="grow truncate">
+                        {{ action.title }}
+                    </span>
+                </a>
+            {% endif %}
+        {% endfor %}
+    </nav>
+</template>

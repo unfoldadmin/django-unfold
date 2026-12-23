@@ -7,7 +7,7 @@
 {% endif %}
 
 {% if results %}
-    <div class="{% if cl.search_fields or cl.has_filters %}rounded-default lg:rounded-t-none lg:rounded-b-default{% else %}lg:rounded-default{% endif %} overflow-x-auto scrollbar-default border border-base-200 shadow-xs dark:border-base-800 bg-white dark:bg-base-900">
+    <div class="{% if cl.search_fields or cl.has_filters %}rounded-default lg:rounded-t-none lg:rounded-b-default{% else %}lg:rounded-default{% endif %} overflow-x-auto scrollbar-default border border-base-200 shadow-xs dark:border-base-800 bg-white dark:bg-base-900"{% if actions_row and actions_row|has_row_action_in_dropdown %} x-data="rowActions()"{% endif %}>
         <table id="result_list" class="result-list border-spacing-none border-separate w-full" {% if cl.model_admin.ordering_field %}x-sort.ghost x-on:end="sortRecords" data-ordering-field="{{ cl.model_admin.ordering_field }}"{% endif %}>
             {% include 'unfold/helpers/change_list_headers.html' %}
 
@@ -62,6 +62,10 @@
                 </tbody>
             {% endfor %}
         </table>
+
+        {% if actions_row and actions_row|has_row_action_in_dropdown %}
+            {% include 'unfold/helpers/actions_row_dropdown.html' with actions=actions_row %}
+        {% endif %}
     </div>
 {% else %}
     {% include 'unfold/helpers/empty_results.html' %}
