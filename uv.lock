@@ -419,6 +419,21 @@ wheels = [
 ]
 
 [[package]]
+name = "django-formtools"
+version = "2.7"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-13-django-unfold-django52' or extra == 'group-13-django-unfold-django60' and (extra == 'group-13-django-unfold-django61' or extra == 'group-13-django-unfold-djangomain') or extra == 'group-13-django-unfold-django61' and extra == 'group-13-django-unfold-djangomain'" },
+    { name = "django", version = "6.0.11", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-13-django-unfold-django60' or extra == 'group-13-django-unfold-django52' and (extra == 'group-13-django-unfold-django61' or extra == 'group-13-django-unfold-djangomain') or extra == 'group-13-django-unfold-django61' and extra == 'group-13-django-unfold-djangomain'" },
+    { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-13-django-unfold-django61' or extra == 'group-13-django-unfold-django52' and (extra == 'group-13-django-unfold-django60' or extra == 'group-13-django-unfold-djangomain') or extra == 'group-13-django-unfold-django60' and extra == 'group-13-django-unfold-djangomain' or extra != 'group-13-django-unfold-django52' and extra != 'group-13-django-unfold-django60' and extra != 'group-13-django-unfold-djangomain'" },
+    { name = "django", version = "6.2.dev20261212145347", source = { git = "https://github.com/django/django?rev=main#56b3b1bf02099ec86c6a4ef7ed17dd674689cedd" }, marker = "extra == 'group-13-django-unfold-djangomain' or extra == 'group-13-django-unfold-django52' and (extra == 'group-13-django-unfold-django60' or extra == 'group-13-django-unfold-django61') or extra == 'group-13-django-unfold-django60' and extra == 'group-13-django-unfold-django61'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/40/fe/48cf5d38070577b83288f2bfd16a85aa864213d27d7dc7e8ec0feaa0a8ce/django_formtools-2.7.tar.gz", hash = "sha256:52b30c08571108023937e4b5d96a5cc35282ff0a2e51630aeea00e27d723d3ac", size = 92473, upload-time = "2026-07-09T16:06:34.341Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/98/ea43bece0395668c88f7a5c80b4c027dc61306911109b6a4446561fcb74d/django_formtools-2.7-py3-none-any.whl", hash = "sha256:06e4ab1f9c999f5b2ec6670cb2d51b77117599f4f17c5855f38de158b1c7f247", size = 159553, upload-time = "2026-07-09T16:06:32.977Z" },
+]
+
+[[package]]
 name = "django-guardian"
 version = "3.5.3"
 source = { registry = "https://pypi.org/simple" }
@@ -594,6 +609,7 @@ pygments = [
 dev = [
     { name = "django-constance" },
     { name = "django-crispy-forms" },
+    { name = "django-formtools" },
     { name = "django-guardian" },
     { name = "django-hijack" },
     { name = "django-import-export" },
@@ -643,6 +659,7 @@ provides-extras = ["jsonschema", "pygments"]
 dev = [
     { name = "django-constance", specifier = "~=4.5.0" },
     { name = "django-crispy-forms", specifier = "~=2.7.0" },
+    { name = "django-formtools", specifier = "~=2.7" },
     { name = "django-guardian", specifier = "~=3.5.3" },
     { name = "django-hijack", specifier = "~=3.7.8" },
     { name = "django-import-export", specifier = "~=4.4.7" },
