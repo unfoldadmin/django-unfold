@@ -1,0 +1,73 @@
+{% extends "unfold/layouts/base.html" %}
+
+{% load crispy_forms_tags i18n unfold %}
+
+{% block content %}
+    {% capture as footer silent %}
+        <div class="flex w-full gap-2">
+            {% if wizard.steps.prev %}
+                {% component "unfold/components/button.html" with type="submit" submit=1 name="wizard_goto_step" value=wizard.steps.first class="capitalize" variant="default" icon="keyboard_double_arrow_left" %}
+                    {% trans "first step" %}
+                {% endcomponent %}
+
+                {% component "unfold/components/button.html" with type="submit" submit=1 name="wizard_goto_step" value=wizard.steps.prev class="capitalize" variant="default" icon="chevron_backward" %}
+                    {% trans "prev step" %}
+                {% endcomponent %}
+            {% endif %}
+
+            {% component "unfold/components/button.html" with submit="1" class="capitalize ml-auto" %}
+                {% trans "submit" %}
+            {% endcomponent %}
+        </div>
+    {% endcapture %}
+
+    {% if stepper %}
+        <div class="flex flex-row gap-4 items-center mb-8">
+            {% for step in stepper %}
+                {% if step.title %}
+                    <div class="flex flex-row gap-4 items-center">
+                        <div class="flex font-semibold items-center justify-center rounded-full h-[38px] w-[38px] dark:border-base-800
+                                    {% if wizard.steps.current|add:0 >= forloop.counter %}bg-primary-600 text-white{% else %}border border-base-200 text-important dark:border-base-800{% endif %}">
+                            {% if wizard.steps.current|add:0 >= forloop.counter %}
+                                <span class="material-symbols-outlined">check</span>
+                            {% else %}
+                                {{ forloop.counter }}
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-important">
+                                {{ step.title }}
+                            </h4>
+
+                            {% if step.description %}
+                                <p class="text-subtle">
+                                    {{ step.description }}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if not forloop.last %}
+                        <div class="border-b border-dashed border-base-300 h-0 grow dark:border-base-700"></div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {{ wizard.form.media }}
+        {{ wizard.management_form }}
+
+        {% component "unfold/components/card.html" with title=wizard.form.title footer=footer %}
+            {% if wizard.form.forms %}
+                {% crispy wizard.form "unfold_crispy" %}
+            {% else %}
+                {% crispy form "unfold_crispy" %}
+            {% endif %}
+        {% endcomponent %}
+    </form>
+{% endblock %}
