@@ -61,12 +61,9 @@ def display_for_label(value: Any, empty_value_display: str, label: Any) -> SafeT
     multiple = False
 
     if isinstance(label, dict):
-        if isinstance(value, tuple):
-            try:
-                label_type = label[value[0]]
-                value = value[1]
-            except KeyError:
-                value = value[0]
+        if isinstance(value, tuple) and value:
+            label_type = label.get(value[0])
+            value = value[1] if len(value) > 1 else value[0]
         elif value in label:
             label_type = label[value]
 

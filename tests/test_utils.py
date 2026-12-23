@@ -4,7 +4,12 @@ from django.utils.translation import override
 from djmoney.models.fields import MoneyField
 from djmoney.money import Money
 
-from unfold.utils import display_for_field, prettify_json, prettify_traceback
+from unfold.utils import (
+    display_for_field,
+    display_for_label,
+    prettify_json,
+    prettify_traceback,
+)
 
 
 def test_display_for_field_money():
@@ -66,3 +71,56 @@ def test_utils_prettify_traceback_pygments_not_installed(monkeypatch):
     monkeypatch.setitem(sys.modules, "pygments", None)
     result = prettify_traceback(None)
     assert result is None
+
+
+def test_display_for_label_tuple_preserves_caption():
+    label_map = {"active": "success"}
+
+    matched = display_for_label(("active", "Currently active"), "-", label_map)
+    assert "Currently active" in matched
+    assert "bg-green-100 text-green-700" in matched
+
+    unmatched = display_for_label(("pending", "Awaiting approval"), "-", label_map)
+    assert "Awaiting approval" in unmatched
+    assert "pending" not in unmatched
+    assert "bg-base-500/8 text-base-700" in unmatched
+
+
+def test_display_for_label_single_element_tuple():
+    label_map = {"active": "success"}
+
+    matched = display_for_label(("active",), "-", label_map)
+    assert "active" in matched
+    assert "bg-green-100 text-green-700" in matched
+
+    unmatched = display_for_label(("pending",), "-", label_map)
+    assert "pending" in unmatched
+    assert "bg-base-500/8 text-base-700" in unmatched
+
+
+def test_display_for_label_scalar_value():
+    label_map = {"active": "success"}
+
+    matched = display_for_label("active", "-", label_map)
+    assert "active" in matched
+    assert "bg-green-100 text-green-700" in matched
+
+    unmatched = display_for_label("pending", "-", label_map)
+    assert "pending" in unmatched
+    assert "bg-base-500/8 text-base-700" in unmatched
+
+
+def test_display_for_label_multiple_and_empty():
+    multiple = display_for_label(["First", "Second"], "-", True)
+    assert "First" in multiple
+    assert "Second" in multiple
+    assert multiple.count("<span") == 2
+
+    multiple_tuple = display_for_label(("Alpha", "Beta"), "-", True)
+    assert "Alpha" in multiple_tuple
+    assert "Beta" in multiple_tuple
+    assert multiple_tuple.count("<span") == 2
+
+    assert display_for_label((), "-", {"active": "success"}).strip() == "-"
+    assert display_for_label("", "-", {"active": "success"}).strip() == "-"
+    assert display_for_label(None, "-", {"active": "success"}).strip() == "-"
