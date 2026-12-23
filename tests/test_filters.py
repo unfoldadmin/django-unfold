@@ -2,6 +2,7 @@ from datetime import timedelta
 from http import HTTPStatus
 
 import pytest
+from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.urls import reverse_lazy
 from django.utils.timezone import now
@@ -17,6 +18,7 @@ from example.models import (
     Task,
 )
 
+from unfold.admin import ModelAdmin
 from unfold.contrib.filters.admin import (
     RangeDateFilter,
     RangeDateTimeFilter,
@@ -1037,3 +1039,18 @@ def test_filters_autocomplete_select_multiple_filter(
 
     for user in not_expected:
         assert not response.context_data["cl"].queryset.filter(username=user).exists()
+
+
+@pytest.mark.django_db
+def test_filter_media_is_limited_to_changelist(rf, admin_user):
+    class UserAdmin(ModelAdmin):
+        list_filter = [("date_joined", RangeDateFilter)]
+
+    model_admin = UserAdmin(get_user_model(), admin.site)
+    request = rf.get("/")
+    request.user = admin_user
+
+    response = model_admin.changelist_view(request)
+
+    assert "calendar.js" in str(response.context_data["media"])
+    assert "calendar.js" not in str(model_admin.media)

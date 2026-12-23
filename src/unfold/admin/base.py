@@ -91,10 +91,12 @@ class ModelAdmin(
         if hasattr(self, "nested_formset_media"):
             media += self.nested_formset_media
 
-        if not hasattr(self, "request"):
-            return media
+        return media
 
-        for filter in self.get_list_filter(self.request):
+    def _get_filters_media(self, request: HttpRequest) -> Media:
+        media = Media()
+
+        for filter in self.get_list_filter(request):
             if (
                 isinstance(filter, tuple | list)
                 and hasattr(filter[1], "form_class")
@@ -120,7 +122,13 @@ class ModelAdmin(
             list_editable.append(self.ordering_field)
             self.list_editable = list_editable  # ty: ignore[invalid-attribute-access]
 
-        return super().changelist_view(request, extra_context)
+        response = super().changelist_view(request, extra_context)
+
+        # Filters exist only on the changelist, so their media stays out of `media`
+        if "cl" in (getattr(response, "context_data", None) or {}):
+            response.context_data["media"] += self._get_filters_media(request)  # ty: ignore[missing-attribute]
+
+        return response
 
     @xframe_options_sameorigin
     def changeform_view(
