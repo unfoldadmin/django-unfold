@@ -74,7 +74,9 @@ class BaseDataset:
             list_filter=[],
             date_hierarchy=[],
             search_fields=search_fields,
-            list_select_related=[],
+            list_select_related=self.model_admin_instance.get_list_select_related(
+                self.request
+            ),
             list_per_page=list_per_page,
             list_max_show_all=False,
             list_editable=[],
