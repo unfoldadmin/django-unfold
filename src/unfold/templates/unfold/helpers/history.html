@@ -3,7 +3,7 @@
 {% get_admin_log 20 as admin_log for_user user %}
 
 {% if admin_log %}
-    <div id="content-related" class="border border-base-200 flex flex-col shadow-xs dark:border-base-800 rounded-lg py-3 lg:min-w-80 lg:max-w-80">
+    <div id="content-related" class="border border-base-200 flex flex-col shadow-xs dark:border-base-800 rounded-default py-3 lg:min-w-80 lg:max-w-80">
         <h2 class="border-b border-base-200 font-semibold text-important mb-3 pb-3 px-3 dark:border-base-800">
             {% trans "Recent actions" %}
         </h2>
