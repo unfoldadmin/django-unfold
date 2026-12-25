@@ -2,8 +2,11 @@
 {% load i18n l10n admin_urls static unfold %}
 
 {% block extrahead %}
+    <script src="{% url 'admin:jsi18n' %}"></script>
+
     {{ block.super }}
     {{ media }}
+
     <script src="{% static 'admin/js/cancel.js' %}" async></script>
 {% endblock %}
 
