@@ -773,6 +773,19 @@ function dateTimeShortcutsOverlay() {
 }
 
 /*************************************************************
+ * Dialog with datetime shortcuts
+ *************************************************************/
+document.addEventListener("htmx:after:swap", function (e) {
+	if (typeof DateTimeShortcuts !== "undefined" && e.target.getAttribute("hx-select") === "#dialog") {
+		document.querySelectorAll(".datetimeshortcuts").forEach((element) => {
+			element.remove();
+		});
+
+		DateTimeShortcuts.init();
+	}
+});
+
+/*************************************************************
  * File upload path
  *************************************************************/
 function fileInputUpdatePath() {
