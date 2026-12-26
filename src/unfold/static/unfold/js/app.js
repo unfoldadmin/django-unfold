@@ -756,7 +756,7 @@ function dateTimeShortcutsOverlay() {
 	});
 
 	const findCalendars = () => {
-		for (const target of document.querySelectorAll(".calendarbox, .clockbox")) {
+		for (const target of document.querySelectorAll("div.calendarbox, div.clockbox")) {
 			observer.observe(target, {
 				attributes: true,
 				attributeFilter: ["style", "open"],
