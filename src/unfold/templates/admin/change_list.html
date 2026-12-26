@@ -1,23 +1,12 @@
 {% extends "admin/base_site.html" %}
-{% load i18n admin_urls static admin_list unfold_list %}
 
-{% block extrastyle %}
-    {{ block.super }}
-
-    <script src="{% url 'admin:jsi18n' %}"></script>
-
-    {{ media.css }}
-
-    {% if not actions_on_top and not actions_on_bottom %}
-        <style>
-            #changelist table thead th:first-child {width: inherit}
-        </style>
-    {% endif %}
-{% endblock %}
+{% load i18n admin_list unfold_list %}
 
 {% block extrahead %}
+    <script src="{% url 'admin:jsi18n' %}"></script>
+
     {{ block.super }}
-    {{ media.js }}
+    {{ media }}
 {% endblock %}
 
 {% block bodyclass %}{{ block.super }} app-{{ opts.app_label }} model-{{ opts.model_name }} change-list{% endblock %}
