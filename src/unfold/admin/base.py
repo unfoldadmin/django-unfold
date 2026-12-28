@@ -17,8 +17,9 @@ from django.contrib.contenttypes.admin import (
 )
 from django.db.models import Model
 from django.forms import Media
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.urls import URLPattern, path
+from django.utils.http import urlencode
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import gettext_lazy as _
 from django.views import View
@@ -106,10 +107,26 @@ class ModelAdmin(
 
         return media
 
+    def get_preserved_filters(self, request: HttpRequest) -> str:
+        """
+        Django's `add_preserved_filters` unpacks the filters on the way back to the
+        changelist and keeps only the last value of a repeated parameter. Packed
+        twice, they arrive intact and `changelist_view` unpacks them.
+        """
+        filters = super().get_preserved_filters(request)
+
+        if filters and "_changelist_filters" not in request.GET:
+            return urlencode({"_changelist_filters": filters})
+
+        return filters
+
     @xframe_options_sameorigin
     def changelist_view(
         self, request: HttpRequest, extra_context: dict[str, Any] | None = None
     ) -> HttpResponse:
+        if filters := request.GET.get("_changelist_filters"):
+            return HttpResponseRedirect(f"{request.path}?{filters}")
+
         self.request = request
 
         if request.GET.get(ERROR_FLAG) == "1":
