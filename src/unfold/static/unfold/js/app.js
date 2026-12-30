@@ -632,6 +632,11 @@ const warnWithoutSaving = () => {
 
 	checkFormChanged();
 
+	// Trix fires no "input" event for edits such as deleting and formatting
+	form.addEventListener("trix-change", () => {
+		formChanged = true;
+	});
+
 	preventLeaving = (e) => {
 		if (formChanged) {
 			e.preventDefault();
