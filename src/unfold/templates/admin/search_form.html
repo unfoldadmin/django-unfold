@@ -22,7 +22,7 @@
 
             {% for pair in cl.filter_params.items %}
                 {% for val in pair.1 %}
-                    {% if pair.0 != search_var %}<input type="hidden" name="{{ pair.0 }}" value="{{ val }}">{% endif %}
+                    {% if pair.0 != search_var and pair.0 != cl.page_var %}<input type="hidden" name="{{ pair.0 }}" value="{{ val }}">{% endif %}
                 {% endfor %}
             {% endfor %}
         </form>
