@@ -488,6 +488,21 @@ def fieldset_line_classes(context: RequestContext) -> str:
     if hasattr(field, "errors") and field.errors():
         classes.append("errors")
 
+    formset = context.get("inline_admin_formset")
+    hidden = (
+        field.field.get("is_hidden", False)
+        if isinstance(field.field, dict)
+        else field.field.is_hidden
+    )
+    hidden_ordering_field = (
+        formset
+        and hasattr(field.field, "name")
+        and field.field.name == getattr(formset.opts, "ordering_field", None)
+        and getattr(formset.opts, "hide_ordering_field", False)
+    )
+    if hidden or hidden_ordering_field:
+        classes.append("hidden")
+
     return " ".join(set(classes))
 
 
