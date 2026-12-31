@@ -3,6 +3,7 @@ from typing import TYPE_CHECKING, Any
 from django.contrib import messages
 from django.contrib.admin import AdminSite
 from django.contrib.admin.filters import ListFilter
+from django.contrib.admin.options import IncorrectLookupParameters
 from django.contrib.admin.views.main import ChangeList as BaseChangeList
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import QuerySet
@@ -48,7 +49,12 @@ class DatasetChangeList(ChangeList):
         except ValueError:
             self.page_num = 1
 
-        super().get_results(request)
+        try:
+            super().get_results(request)
+        except IncorrectLookupParameters:
+            # The page does not exist, for example after the results were narrowed down.
+            self.page_num = 1
+            super().get_results(request)
 
     def get_queryset(
         self, request: HttpRequest, exclude_parameters: list[str | None] | None = None
